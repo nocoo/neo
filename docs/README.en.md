@@ -75,7 +75,7 @@ bun run start     # Run the production build locally on port 7026
 
 `bun run typecheck` checks the main app, the gate scripts, and `worker/`; `bun run lint` uses Biome. The main app can also be deployed using the [Dockerfile](../Dockerfile). Production deploys only when `.github/workflows/release.yml` is dispatched manually; a green CI run does not deploy.
 
-The optional `worker/` provides `POST /otp`, `GET /favicon/:domain`, and `/health`. It runs separately from Next.js and needs its own Wrangler configuration and D1 rate-limit table. When using [wrangler.toml.example](../worker/wrangler.toml.example), replace the D1 binding and remove its leftover cron configuration; the current Worker has no `scheduled` handler. After preparing the configuration and [SQL](../worker/migrations/0001_rate_limits.sql), run `bun run --cwd worker dev`.
+The optional `worker/` provides `POST /otp`, `GET /favicon/:domain`, and `/health`. It runs separately from Next.js and uses [cloudflare.config.ts](../worker/cloudflare.config.ts) with a D1 rate-limit table (configured via `CLOUDFLARE_D1_DATABASE_ID` and `CLOUDFLARE_ACCOUNT_ID`; legacy cron config was removed as the current Worker has no `scheduled` handler). After preparing the configuration and [SQL](../worker/migrations/0001_rate_limits.sql), run `bun run --cwd worker dev`.
 
 ```text
 actions/           Server-side secret, settings, and backup operations

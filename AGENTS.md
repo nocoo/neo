@@ -6,7 +6,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Backup](docs/02-backup-c
 ## Commands & Pitfalls
 
 - Install root + `worker/` (`bun install --cwd worker --frozen-lockfile`) before `bun run typecheck`.
-- Dev (`https://neo.dev.hexly.ai`, `:7026`) uses `.env.local` (Worker: `worker/wrangler.toml.example`) + README's 4 SQL files in order.
+- Dev (`https://neo.dev.hexly.ai`, `:7026`) uses `.env.local` (Worker: `worker/cloudflare.config.ts`) + README's 4 SQL files in order.
 - E2E (`bun run test:e2e`, `bun run test:e2e:pw`) uses `E2E_SKIP_AUTH=true` + memory store; no D1 creds.
 - Run `bun run build` after TS/Next/bundler upgrades; typecheck misses path resolution and Next/Webpack/Serwist output.
 

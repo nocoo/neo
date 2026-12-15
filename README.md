@@ -75,7 +75,7 @@ bun run start     # 本地启动生产构建，端口 7026
 
 `bun run typecheck` 同时检查主应用、门禁脚本和 `worker/`；`bun run lint` 使用 Biome。主应用也可以使用仓库的 [Dockerfile](Dockerfile) 部署。生产发布只通过手动触发 `.github/workflows/release.yml`，CI 绿灯不会自动上线。
 
-可选的 `worker/` 提供 `POST /otp`、`GET /favicon/:domain` 和 `/health`。它独立于 Next.js 应用，需要自己的 Wrangler 配置与 D1 限流表。使用 [wrangler.toml.example](worker/wrangler.toml.example) 时，替换 D1 binding，并移除其中遗留的 cron 配置；当前 Worker 没有 `scheduled` 处理函数。准备好配置与 [SQL](worker/migrations/0001_rate_limits.sql) 后，可运行 `bun run --cwd worker dev`。
+可选的 `worker/` 提供 `POST /otp`、`GET /favicon/:domain` 和 `/health`。它独立于 Next.js 应用，使用 [cloudflare.config.ts](worker/cloudflare.config.ts) 配置与 D1 限流表（通过 `CLOUDFLARE_D1_DATABASE_ID` 与 `CLOUDFLARE_ACCOUNT_ID` 指定目标库；已去除遗留的 cron 配置，当前 Worker 没有 `scheduled` 处理函数）。准备好配置与 [SQL](worker/migrations/0001_rate_limits.sql) 后，可运行 `bun run --cwd worker dev`。
 
 ```text
 actions/           服务端密钥、设置与备份操作
