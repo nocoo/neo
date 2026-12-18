@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.13] - 2026-12-18
+
+### Changed
+
+- Simplify the sign-in `LoginBadge` card by removing the redundant footer and updating the status label to `Google OAuth`.
+
 ## [1.3.12] - 2026-12-18
 
 ### Changed
