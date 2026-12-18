@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.12] - 2026-12-18
+
+### Changed
+
+- Upgrade `@nocoo/basalt` to `3.6.5` and adopt its `LoginBadge` component on the sign-in screen.
+- Migrate `worker/` deployment and types from `wrangler` to Cloudflare CLI (`cf` 1.0.0).
+- Migrate CI to unified `pipeline.yml` pinned to `base-ci` `v2026.25`, switch production deploy to zero-secret Tailscale SSH, tighten `.dockerignore`, enforce 90/85 L1 view-excluded coverage thresholds, and normalize `AGENTS.md` to v3.
+- Upgrade `next` 16.4.5 → 16.5.0, `@serwist/next` & `serwist` 9.5.13 → 9.6.0, `vitest` & `@vitest/coverage-v8` 5.1.0 → 5.1.2, `@playwright/test` 1.65.0 → 1.66.0, `@biomejs/biome` 2.6.6 → 2.6.11, `vite` 8.1.6 → 8.1.7, `postcss` 8.5.32 → 8.5.35, `tailwind-merge` 3.7.0 → 3.7.3, `fflate` `^0.8.3` → `0.8.4`, `glob` 14.0.3 → 14.0.6, `minimatch` 11.0.2 → `^11.0.10`, `ws` `^8.21.0` → `^8.23.0`, `semver` `^7.8.6`, and dev tooling (`@vitejs/plugin-react`, `fake-indexeddb`, `@types/bun`, `@types/node`, `@types/react`).
+
+### Fixed
+
+- Hide duplicate sheet close button inside mobile `SidebarDrawer`.
+
 ## [1.3.11] - 2026-11-18
 
 ### Changed
