@@ -29,22 +29,6 @@ export default async function Home({
           <ThemeToggle aria-label="Toggle theme" />
         </>
       }
-      footer={
-        <footer
-          data-testid="login-footer"
-          className="pb-[calc(1rem+env(safe-area-inset-bottom,0px))]"
-        >
-          Powered by{" "}
-          <a
-            href="https://github.com/nocoo/neo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-basalt-primary hover:text-basalt-primary/80 transition-colors"
-          >
-            neo
-          </a>
-        </footer>
-      }
     >
       <LoginBadge
         brandName="neo."
@@ -70,7 +54,7 @@ export default async function Home({
         }
         title="Secure 2FA"
         subtitle="Sign in to manage your secrets"
-        status="End-to-end encrypted"
+        status="Google OAuth"
         statusTone="success"
       >
         <form

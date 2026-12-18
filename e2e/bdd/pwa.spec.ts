@@ -117,10 +117,6 @@ for (const layout of layouts) {
       await simulateInsets(page, layout.insets);
       await expect(loginActions).toHaveCSS("top", `${16 + layout.insets.top}px`);
       await expect(loginActions).toHaveCSS("right", `${16 + layout.insets.right}px`);
-      await expect(page.getByTestId("login-footer")).toHaveCSS(
-        "padding-bottom",
-        `${16 + layout.insets.bottom}px`,
-      );
 
       await signIn(page);
       const shell = page.locator("[data-basalt-shell]");
