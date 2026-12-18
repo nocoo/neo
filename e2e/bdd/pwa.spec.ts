@@ -112,16 +112,11 @@ for (const layout of layouts) {
     }) => {
       test.setTimeout(60_000);
       await page.goto("/");
-      await expect(page.getByTestId("login-edge-actions")).toHaveCSS("top", "16px");
+      const loginActions = page.locator('[data-slot="login-screen-actions"]');
+      await expect(loginActions).toHaveCSS("top", "16px");
       await simulateInsets(page, layout.insets);
-      await expect(page.getByTestId("login-edge-actions")).toHaveCSS(
-        "top",
-        `${16 + layout.insets.top}px`,
-      );
-      await expect(page.getByTestId("login-edge-actions")).toHaveCSS(
-        "right",
-        `${16 + layout.insets.right}px`,
-      );
+      await expect(loginActions).toHaveCSS("top", `${16 + layout.insets.top}px`);
+      await expect(loginActions).toHaveCSS("right", `${16 + layout.insets.right}px`);
       await expect(page.getByTestId("login-footer")).toHaveCSS(
         "padding-bottom",
         `${16 + layout.insets.bottom}px`,
