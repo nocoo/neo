@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.15] - 2026-12-19
+
+### Changed
+
+- Migrate root and `worker/` to Bun `1.5.0` native tooling (`bun check`, `bun lint`, `bun fmt`, and `bun test`), replacing Biome, Vitest, `@typescript/native-preview`, and Husky with `bunfig.toml` and `.githooks/`, and bumping `@types/bun` to `1.5.0`.
+- Update CI workflows to `nocoo/base-ci` `v2026.28` with Bun `1.5.0`.
+- Upgrade `Dockerfile` base images across all stages from `oven/bun:1.4.4` to `oven/bun:1.5.0`.
+
 ## [1.3.14] - 2026-12-18
 
 ### Changed
