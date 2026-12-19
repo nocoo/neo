@@ -43,8 +43,7 @@ export function SecretsView() {
   // Keyboard navigation state
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  // Reset selection when search query changes.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentional — the dep triggers the reset; the body doesn't read it.
+  // Intentional trigger-only dep: reset selection when search query changes; body doesn't read vm.searchQuery.
   useEffect(() => {
     setSelectedIndex(null);
   }, [vm.searchQuery]);

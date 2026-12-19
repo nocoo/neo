@@ -2,7 +2,7 @@
 /**
  * Fixed self-test for the local System0 gates.
  *
- * The real `.husky/pre-commit` and `.husky/pre-push` run against a throwaway git
+ * The real `.githooks/pre-commit` and `.githooks/pre-push` run against a throwaway git
  * repository whose slot commands are stubs. G1 uses the real gitleaks and a fake
  * AWS key built at runtime, so the staged-content scan and the pushed-range scan
  * are both proven to block. Every other slot is proven to block on failure, on a
@@ -135,8 +135,8 @@ if (mode === "sleep") {
   await Bun.sleep(120_000);
 }
 const markers = {
-  "test-coverage": "Tests 3 passed (3)",
-  "worker-coverage": "Tests 3 passed (3)",
+  "test-coverage": " 3 pass",
+  "worker-coverage": " 3 pass",
   "test-security": "lockfiles scanned: 2 (bun.lock, worker/bun.lock)",
   "test-e2e": " 3 pass",
   "test-e2e-pw": " 3 passed (1.0s)",
@@ -149,6 +149,7 @@ const ROOT_PACKAGE = {
   private: true,
   scripts: {
     typecheck: "bun run scripts/stub.ts typecheck",
+    format: "bun run scripts/stub.ts format",
     lint: "bun run scripts/stub.ts lint",
     build: "bun run scripts/verify-dep.ts && bun run scripts/stub.ts build",
     "test:coverage": "bun run scripts/stub.ts test-coverage",
@@ -193,7 +194,7 @@ permissions:
   contents: read
 
 env:
-  BUN_VERSION: "1.4.4"
+  BUN_VERSION: "1.5.0"
 
 jobs:
   quality:
@@ -221,7 +222,7 @@ jobs:
 function buildFixture(): void {
   mkdirSync(join(fixture, "scripts"), { recursive: true });
   mkdirSync(join(fixture, ".github", "workflows"), { recursive: true });
-  mkdirSync(join(fixture, ".husky"), { recursive: true });
+  mkdirSync(join(fixture, ".githooks"), { recursive: true });
   mkdirSync(join(fixture, "dep"), { recursive: true });
   mkdirSync(join(fixture, "worker"), { recursive: true });
   mkdirSync(hookTmp, { recursive: true });
@@ -231,8 +232,8 @@ function buildFixture(): void {
     recursive: true,
   });
   cpSync(join(repoRoot, ".gitleaks.toml"), join(fixture, ".gitleaks.toml"));
-  cpSync(join(repoRoot, ".husky", "pre-commit"), join(fixture, ".husky", "pre-commit"));
-  cpSync(join(repoRoot, ".husky", "pre-push"), join(fixture, ".husky", "pre-push"));
+  cpSync(join(repoRoot, ".githooks", "pre-commit"), join(fixture, ".githooks", "pre-commit"));
+  cpSync(join(repoRoot, ".githooks", "pre-push"), join(fixture, ".githooks", "pre-push"));
 
   writeFileSync(join(fixture, "scripts", "stub.ts"), STUB_SCRIPT);
   writeFileSync(join(fixture, "scripts", "verify-dep.ts"), VERIFY_DEP_SCRIPT);
@@ -304,7 +305,7 @@ async function hook(
   kind: "pre-commit" | "pre-push",
   options: HookOptions = {},
 ): Promise<RunResult> {
-  return run(["/bin/sh", join(fixture, ".husky", kind)], {
+  return run(["/bin/sh", join(fixture, ".githooks", kind)], {
     cwd: fixture,
     stdin: options.stdin,
     env: { TMPDIR: hookTmp, STUB_CONTROL_DIR: controlDir, ...options.env },
@@ -628,10 +629,10 @@ async function main(): Promise<void> {
     unresolved.detail,
   );
 
-  writeFileSync(workflowFile, `env:\n  BUN_VERSION: "1.4.4"\nruntime-version: ${envReference}\n`);
+  writeFileSync(workflowFile, `env:\n  BUN_VERSION: "1.5.0"\nruntime-version: ${envReference}\n`);
   check(
     "the Bun check resolves env references in the CI runtime declaration",
-    declaredRuntimeVersion(versionRoot) === "1.4.4",
+    declaredRuntimeVersion(versionRoot) === "1.5.0",
     String(declaredRuntimeVersion(versionRoot)),
   );
 

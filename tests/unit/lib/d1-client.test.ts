@@ -2,7 +2,7 @@
  * D1 HTTP client tests — isD1Configured + executeD1Query.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { executeD1Query, isD1Configured } from "@/lib/db/d1-client";
 
 describe("isD1Configured", () => {

@@ -8,7 +8,7 @@
  * replacing the D1 HTTP layer.
  */
 
-import { expect } from "vitest";
+import { expect } from "bun:test";
 import type { OtpAlgorithm } from "@/models/constants";
 import type { ActionResult, Secret, UserSettings } from "@/models/types";
 import { clearMockStorage, getMockSecrets, getMockUserSettings } from "@/tests/mocks/db-storage";

@@ -2,7 +2,7 @@
  * OTP endpoint tests.
  */
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import { handleOtp, type OtpRequest } from "../src/otp";
 import type { Env } from "../src/types";
 

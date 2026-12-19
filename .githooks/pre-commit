@@ -68,7 +68,7 @@ if [ -f "$snapshot/worker/package.json" ] && [ -f "$snapshot/worker/bun.lock" ];
 	install_in "$snapshot/worker"
 fi
 
-mkdir -p "$snapshot/node_modules/.vite" "$snapshot/node_modules/.vitest" "$snapshot/.cache"
+mkdir -p "$snapshot/.cache"
 
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
 unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES

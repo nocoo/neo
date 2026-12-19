@@ -50,11 +50,10 @@ function AppShellInner({ children, user }: { children: React.ReactNode; user: Si
   const drawerId = useId();
   const pathname = usePathname();
 
-  // Close the drawer on route change.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname triggers close on route change
+  // Close the drawer on route change; pathname triggers the reset and setMobileOpen is stable.
   useEffect(() => {
     setMobileOpen(false);
-  }, [pathname]);
+  }, [pathname, setMobileOpen]);
 
   useEffect(() => {
     if (!isMobile) setMobileOpen(false);

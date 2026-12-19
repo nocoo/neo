@@ -4,7 +4,7 @@
  * validation, normalization, sorting, and duplicate detection.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   checkDuplicateSecret,
   createSecretObject,

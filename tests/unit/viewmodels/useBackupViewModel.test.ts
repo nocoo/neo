@@ -6,7 +6,7 @@
  */
 
 import { act, renderHook } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 
 // ── Hoisted mocks ────────────────────────────────────────────────────────
 
@@ -174,7 +174,7 @@ describe("useBackupViewModel", () => {
     });
 
     it("sets fallback error when fetch throws (catch branch)", async () => {
-      global.fetch = vi.fn().mockRejectedValue(new Error("network"));
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
 
       const { result } = renderHook(() => useBackupViewModel());
       await act(async () => {});

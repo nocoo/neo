@@ -26,7 +26,7 @@
     "paths": {
       "@/*": ["./*"]
     },
-    "types": ["@serwist/next/typings"]
+    "types": ["@serwist/next/typings", "bun"]
   },
   "include": [
     "next-env.d.ts",
@@ -39,5 +39,5 @@
     ".next-e2e-pw/types/**/*.ts",
     ".next-e2e-pw/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "worker", "public/sw.js", "scripts", "tests/e2e", "vitest.config.ts"]
+  "exclude": ["node_modules", "worker", "public/sw.js", "scripts", "tests/e2e"]
 }

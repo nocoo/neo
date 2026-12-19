@@ -71,7 +71,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: theme and accent bootstrap script to prevent FOUC */}
+        {/* eslint-disable-next-line react/no-danger -- theme and accent bootstrap script to prevent FOUC */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">

@@ -2,7 +2,7 @@
  * API E2E tests — Auth, Settings, and Dashboard.
  */
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   assertError,
   assertSuccess,

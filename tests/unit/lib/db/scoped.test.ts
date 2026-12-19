@@ -2,7 +2,7 @@
  * ScopedDB unit tests — all methods mocked against executeD1Query.
  */
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 
 // ── Hoisted mocks ────────────────────────────────────────────────────────
 

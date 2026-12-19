@@ -2,7 +2,7 @@
  * Shared utility tests.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { generateId } from "../src/utils/id";
 
 describe("generateId", () => {

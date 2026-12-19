@@ -1,4 +1,4 @@
-# System0 quality slots — native mode (base-ci v2026.24).
+# System0 quality slots — native mode (base-ci v2026.28).
 # Job display names are exactly `<ID>: <Name>`; pipeline.yml's `quality` caller
 # renders `quality / Z1: Gate`, the single required branch-protection check.
 name: Quality slots
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  BUN_VERSION: "1.4.4"
+  BUN_VERSION: "1.5.0"
   NODE_VERSION: "26.15.1"
 
 jobs:
@@ -24,15 +24,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/bun-check@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
-          package-manager: bun
-          runtime-version: ${{ env.BUN_VERSION }}
-          node-version: ${{ env.NODE_VERSION }}
+          bun-version: ${{ env.BUN_VERSION }}
           install-policy: blocked
           extra-install-dirs: worker
-      - name: Typecheck root and worker
-        run: bun run typecheck
+      - uses: nocoo/base-ci/.github/actions/bun-check@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          install-deps: "false"
+          tsconfig: tsconfig.scripts.json
+      - name: Setup Node for cf workers types
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: nocoo/base-ci/.github/actions/bun-check@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
+        with:
+          working-directory: worker
+          bun-version: ${{ env.BUN_VERSION }}
+          install-deps: "false"
+          pre-command: bun run cf:typegen
       - name: Record tested sha
         id: record-sha
         if: always()
@@ -51,14 +62,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/bun-lint-fmt@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
-          package-manager: bun
-          runtime-version: ${{ env.BUN_VERSION }}
-          node-version: ${{ env.NODE_VERSION }}
-          install-policy: blocked
-      - name: Biome check-only
-        run: bun run lint
+          bun-version: ${{ env.BUN_VERSION }}
+          install-deps: "false"
       - name: Record tested sha
         id: record-sha
         if: always()
@@ -77,7 +84,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/lint-workflows@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/lint-workflows@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
       - name: Record tested sha
         id: record-sha
         if: always()
@@ -97,7 +104,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - uses: nocoo/base-ci/.github/actions/scan-secrets@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/scan-secrets@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
       - name: Record tested sha
         id: record-sha
         if: always()
@@ -116,7 +123,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/scan-dependencies@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/scan-dependencies@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           lockfiles: |
             bun.lock
@@ -139,7 +146,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: ${{ env.BUN_VERSION }}
@@ -165,17 +172,47 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/bun-test@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
-          package-manager: bun
-          runtime-version: ${{ env.BUN_VERSION }}
-          node-version: ${{ env.NODE_VERSION }}
+          bun-version: ${{ env.BUN_VERSION }}
+          command: bun run test:coverage
+          coverage-dir: coverage
+          min-lines: "90"
+          min-functions: "90"
+          source-globs: |
+            lib/**/*.ts
+            models/**/*.ts
+            actions/**/*.ts
+            middleware.ts
+            viewmodels/**/*.ts
+          exclude-globs: |
+            **/*.config.*
+            **/*.d.ts
+            **/index.ts
+            **/types.ts
+            **/*.tsx
+            lib/db/schema.ts
+            models/types.ts
+            actions/auth.ts
+            lib/db/index.ts
+            lib/e2e/**
+            lib/auth-adapter.ts
           install-policy: blocked
           extra-install-dirs: worker
-      - name: Root coverage
-        run: bun run test:coverage
-      - name: Worker coverage
-        run: bun run --cwd worker test:coverage
+      - uses: nocoo/base-ci/.github/actions/bun-test@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
+        with:
+          working-directory: worker
+          bun-version: ${{ env.BUN_VERSION }}
+          command: bun run test:coverage
+          coverage-dir: coverage
+          min-lines: "90"
+          min-functions: "90"
+          source-globs: src/**/*.ts
+          exclude-globs: |
+            **/*.d.ts
+            **/index.ts
+            **/types.ts
+          install-deps: "false"
       - name: Record tested sha
         id: record-sha
         if: always()
@@ -204,7 +241,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: ${{ env.BUN_VERSION }}
@@ -230,13 +267,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: ${{ env.BUN_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
           install-policy: blocked
-      - uses: nocoo/base-ci/.github/actions/setup-playwright@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/setup-playwright@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           browsers: chromium
@@ -334,7 +371,7 @@ jobs:
       tested-sha: ${{ steps.z1-gate.outputs.tested-sha }}
     steps:
       - id: z1-gate
-        uses: nocoo/base-ci/.github/actions/z1-gate@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/z1-gate@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           needs-json: ${{ toJSON(needs) }}
           expected-sha: ${{ github.sha }}

@@ -1,0 +1,136 @@
+[fmt]
+useTabs = false
+printWidth = 100
+singleQuote = false
+semi = true
+ignorePatterns = [
+  "**/node_modules/**",
+  "**/.cloudflare/**",
+  "**/dist/**",
+  "**/.next/**",
+  "**/.next-e2e/**",
+  "**/.next-e2e-pw/**",
+  "**/.next-e2e-ui/**",
+  "**/coverage/**",
+  "**/data/**",
+  "**/*.min.js",
+  "**/public/**",
+  "next-env.d.ts",
+  "drizzle/**",
+  "migrations/**",
+  "worker/migrations/**",
+  "worker/bun.lock",
+  "bun.lock",
+  "package-lock.json",
+  "**/*.md",
+  "**/*.toml",
+  "**/*.yml",
+  "**/*.yaml",
+  "playwright-report/**",
+  "test-results/**",
+]
+
+[lint]
+maxWarnings = 0
+ignorePatterns = [
+  "**/node_modules/**",
+  "**/.cloudflare/**",
+  "**/dist/**",
+  "**/.next/**",
+  "**/.next-e2e/**",
+  "**/.next-e2e-pw/**",
+  "**/.next-e2e-ui/**",
+  "**/coverage/**",
+  "**/data/**",
+  "**/*.min.js",
+  "**/public/**",
+  "next-env.d.ts",
+  "drizzle/**",
+  "migrations/**",
+  "worker/migrations/**",
+  "playwright-report/**",
+  "test-results/**",
+]
+
+[lint.rules]
+"typescript/consistent-type-imports" = "error"
+"import/enforce-node-protocol-usage" = ["error", "always"]
+"typescript/consistent-type-assertions" = "off"
+"typescript/array-type" = "off"
+"typescript/no-namespace" = "error"
+"typescript/no-inferrable-types" = "error"
+"typescript/no-non-null-assertion" = "error"
+"typescript/no-explicit-any" = "error"
+"typescript/no-empty-interface" = "error"
+"typescript/no-non-null-asserted-optional-chain" = "error"
+"typescript/ban-ts-comment" = ["error", { ts-ignore = true }]
+"typescript/adjacent-overload-signatures" = "error"
+"typescript/no-empty-object-type" = "error"
+"typescript/prefer-optional-chain" = "error"
+"typescript/dot-notation" = "error"
+"typescript/no-unused-vars" = ["error", { ignoreRestSiblings = true }]
+"typescript/no-use-before-define" = "off"
+"eslint/no-empty" = "error"
+"eslint/no-empty-pattern" = "error"
+"eslint/no-empty-function" = "error"
+"eslint/prefer-regex-literals" = "error"
+"eslint/require-yield" = "error"
+"eslint/no-redeclare" = "error"
+"eslint/no-prototype-builtins" = "error"
+"eslint/no-self-compare" = "error"
+"eslint/no-console" = "off"
+"unicorn/no-static-only-class" = "error"
+"react/exhaustive-deps" = "error"
+"react/rules-of-hooks" = "error"
+"react/no-danger" = "error"
+"react/button-has-type" = "error"
+"nextjs/no-img-element" = "error"
+"jsx_a11y/aria-role" = "error"
+"jsx_a11y/role-supports-aria-props" = "error"
+
+[[lint.overrides]]
+files = [
+  "**/*.test.ts",
+  "**/*.test.tsx",
+  "**/*.spec.ts",
+  "**/*.spec.tsx",
+  "**/__tests__/**",
+  "**/e2e/**",
+  "**/tests/**",
+]
+[lint.overrides.rules]
+"typescript/no-explicit-any" = "off"
+"eslint/no-empty-function" = "off"
+"typescript/consistent-type-imports" = "off"
+"typescript/no-non-null-assertion" = "off"
+"bun:test/no-focused-tests" = "error"
+"bun:test/no-disabled-tests" = "error"
+
+[test]
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+coveragePathIgnorePatterns = [
+  "**/node_modules/**",
+  "**/*.d.ts",
+  "**/*.test.ts",
+  "**/*.test.tsx",
+  "**/tests/**",
+  "**/*.config.*",
+  "**/index.ts",
+  "**/types.ts",
+  "**/*.tsx",
+  "components/**",
+  "views/**",
+  "pages/**",
+  "contexts/**",
+  "app/**",
+  "main.tsx",
+  "app.tsx",
+  ".next/**",
+  "lib/db/schema.ts",
+  "models/types.ts",
+  "actions/auth.ts",
+  "lib/db/index.ts",
+  "lib/e2e/**",
+  "lib/auth-adapter.ts",
+]

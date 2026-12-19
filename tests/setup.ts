@@ -1,4 +1,4 @@
-import { vi } from "vitest";
+import { vi } from "bun:test";
 
 // Stub `server-only` so server modules can be imported in Vitest
 vi.mock("server-only", () => ({}));

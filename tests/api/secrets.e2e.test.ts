@@ -4,7 +4,7 @@
  * Tests Server Actions end-to-end with in-memory mock storage.
  */
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   assertError,
   assertSuccess,

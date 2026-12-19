@@ -2,7 +2,7 @@
  * Dashboard data fetch action tests.
  */
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 
 const { mockGetSecrets, mockGetUserSettings, mockScopedDB } = vi.hoisted(() => {
   const mockGetSecrets = vi.fn();

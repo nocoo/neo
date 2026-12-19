@@ -3,7 +3,7 @@
  * Preserves all round-trip, tamper-detection, and IV-randomness tests.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { decryptData, encryptData, generateEncryptionKey, isEncrypted } from "@/models/encryption";
 
 // 32-byte key → base64

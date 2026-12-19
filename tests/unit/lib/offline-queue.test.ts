@@ -2,7 +2,7 @@
  * Offline queue tests.
  */
 
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "bun:test";
 import "fake-indexeddb/auto";
 
 import type { QueueEntry } from "@/lib/offline-queue";

@@ -5,7 +5,7 @@
  */
 
 import { zipSync } from "fflate";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import type { BackupManifest } from "@/models/backup-archive";
 import {
   createEncryptedZip,

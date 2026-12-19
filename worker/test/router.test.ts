@@ -2,7 +2,7 @@
  * Router tests.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import worker from "../src/index";
 import { clearAllRateLimits } from "../src/rate-limit";
 import { handleRequest } from "../src/router";

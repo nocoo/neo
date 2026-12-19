@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "bun:test";
 import manifest from "@/app/manifest";
 import brandSource from "@/assets/brand/source.json";
 
@@ -77,7 +77,8 @@ describe("PWA asset contracts", () => {
     ];
     for (const icon of icons) {
       const png = readPng(`public${icon.src}`);
-      expect(`${png.width}x${png.height}`).toBe(icon.sizes);
+      expect(icon.sizes).toBeDefined();
+      expect(`${png.width}x${png.height}`).toBe(icon.sizes ?? "");
       expect(png.colorType).toBe(2);
       expect(png.bitDepth).toBe(8);
       expect(icon.purpose).not.toBe("maskable");

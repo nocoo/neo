@@ -2,7 +2,7 @@
  * Auth context utility tests.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 
 // ── Hoisted mocks ────────────────────────────────────────────────────────
 
@@ -39,7 +39,10 @@ describe("auth-context", () => {
   describe("getSession", () => {
     it("returns session from auth()", async () => {
       const { getSession } = await import("@/lib/auth-context");
-      const session = { user: { id: "u1", name: "Test" } };
+      const session = {
+        user: { id: "u1", name: "Test" },
+        expires: "2099-01-01T00:00:00.000Z",
+      };
       mockAuth.mockResolvedValue(session);
       expect(await getSession()).toBe(session);
     });

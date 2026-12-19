@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { rowToSecret, rowToUserSettings } from "@/lib/db/mappers";
 
 describe("rowToSecret", () => {

@@ -4,7 +4,7 @@
  * ErrorFactory convenience methods, and instanceof checks.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   AppError,
   AuthenticationError,

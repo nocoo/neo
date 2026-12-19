@@ -234,7 +234,7 @@ export function SecretCard({
   );
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: card contains nested Edit/Delete buttons; a native <button> would be invalid nesting per HTML spec
+    // Card contains nested Edit/Delete buttons; a native <button> would be invalid nesting per HTML spec.
     <div
       className={cn(
         "cursor-pointer rounded-2xl transition-shadow",

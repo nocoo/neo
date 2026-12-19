@@ -4,7 +4,7 @@
  */
 
 import { act, renderHook } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 
 // ── Hoisted mocks ────────────────────────────────────────────────────────
 
@@ -122,7 +122,7 @@ afterEach(() => {
 });
 
 // Need to import afterEach
-import { afterEach } from "vitest";
+import { afterEach } from "bun:test";
 
 describe("useSecretsViewModel", () => {
   describe("initial state", () => {

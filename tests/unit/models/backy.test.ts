@@ -4,7 +4,7 @@
  * formatting, environment detection.
  */
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import {
   buildBackyTag,
   formatFileSize,

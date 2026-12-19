@@ -3,7 +3,7 @@
  * Preserves ALL RFC 6238/4226 official test vectors.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   base32toByteArray,
   byteArrayToBase32,

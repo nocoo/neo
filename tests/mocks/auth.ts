@@ -1,7 +1,7 @@
 /**
  * Mock NextAuth session for tests.
  */
-import { vi } from "vitest";
+import { vi } from "bun:test";
 
 export const mockSession = {
   user: {

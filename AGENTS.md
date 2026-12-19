@@ -6,6 +6,8 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Backup](docs/02-backup-c
 ## Commands & Pitfalls
 
 - Install root + `worker/` (`bun install --cwd worker --frozen-lockfile`) before `bun run typecheck`.
+- Toolchain: Bun `1.5.0` native (`bun check --no-script`, `bun lint --no-script`, `bun fmt --check --no-script`, `bun test`) + `.githooks/` (`git config core.hooksPath .githooks`).
+- Root `devDependencies` intentionally keeps `typescript` because `next build` checks for it (`verify-typescript-setup.js`); `S1` uses `bun check --no-script`, and `worker/` `cf workers types` still requires Node `>=22.18.0`.
 - Dev (`https://neo.dev.hexly.ai`, `:7026`) uses `.env.local` (Worker: `worker/cloudflare.config.ts`) + README's 4 SQL files in order.
 - E2E (`bun run test:e2e`, `bun run test:e2e:pw`) uses `E2E_SKIP_AUTH=true` + memory store; no D1 creds.
 - Run `bun run build` after TS/Next/bundler upgrades; typecheck misses path resolution and Next/Webpack/Serwist output.
@@ -17,14 +19,16 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Backup](docs/02-backup-c
 - Keep TOTP alg/digits/period, import dedup, recycle-bin vs permanent delete, and Backy scope; HOTP fields don't imply UI HOTP.
 - `worker/` is versioned/deployed separately; keep D1 rate-limit schema, strip legacy cron config (no scheduled handler).
 - MVVM: `models/` own OTP/import/backup, `viewmodels/` have no View/DOM, `actions/`/`app/` orchestrate; `lib/db/`, `drizzle/`, `migrations/` own D1.
-- Keep trigger-only `useEffect` deps (`biome-ignore`); never kill foreign processes; keep fake-key injection in `bun run check:hooks`.
+- Keep trigger-only `useEffect` deps (plain comment; `app/layout.tsx` uses `eslint-disable-next-line react/no-danger`); never kill foreign processes; keep fake-key injection in `bun run check:hooks`.
 - CD: `pipeline.yml` runs `quality` then D1–D5 Docker (`ghcr.io/nocoo/neo` -> jp4) on `main`/`deploy=true`; migrate D1 first, deploy `worker/` solo.
 
 ## Quality Exceptions
 
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml), `scripts/quality/slot-status.json`).
 
-- `L2 Runtime`: `N/A` (mocked-`Env` Worker tests = `L1`); `P1`: prod Docker `/api/live`; `L1`: >=90% st/fn/ln, >=85% br (Views exempt).
+- `L2 Runtime`: `N/A` (mocked-`Env` Worker tests = `L1`); `P1`: prod Docker `/api/live`; `L1`: Bun LCOV aggregate >=90% lines/funcs (Views exempt) via `base-ci` `bun-test` `lcov_gate.ts` (`source-globs`/`exclude-globs`).
+- Bun LCOV gaps: emits no `BRF`/`BRH` branch records (branches reported `N/A`), ignores `/* v8 ignore */`, and omits unimported files unless checked via `source-globs`.
+- `bun lint`/`bun fmt` gaps vs Biome: no `css/*`, `html/*`, `performance/noDelete`, or `security/noSecrets` (covered by G1 `gitleaks`).
 
 ## Resources & Isolation
 

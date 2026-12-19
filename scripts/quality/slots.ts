@@ -1,6 +1,6 @@
 /**
- * System0 slot definitions for the local gates (`.husky/pre-commit`,
- * `.husky/pre-push`).
+ * System0 slot definitions for the local gates (`.githooks/pre-commit`,
+ * `.githooks/pre-push`).
  *
  * Slot semantics live in the system0-quality skill (v1.3.0); the CI wiring lives
  * in `.github/workflows/`. Keep the ids, names and stages here in sync with the
@@ -59,15 +59,21 @@ export const SLOTS: SlotDefinition[] = [
     id: "S1",
     name: "S1: Types",
     stages: ["pre-commit", "pre-push"],
-    target: "root + worker TypeScript (tsc --noEmit)",
+    target: "root + worker TypeScript (bun check --no-script)",
     steps: [{ label: "typecheck", command: "bun run typecheck", timeoutMs: STEP_TIMEOUT_MS }],
   },
   {
     id: "S2",
     name: "S2: Lint",
     stages: ["pre-commit", "pre-push"],
-    target: "Biome check-only (0 error / 0 warning)",
-    steps: [{ label: "lint", command: "bun run lint", timeoutMs: STEP_TIMEOUT_MS }],
+    target: "bun fmt --check + bun lint (0 error / 0 warning)",
+    steps: [
+      {
+        label: "format & lint",
+        command: "bun run format && bun run lint",
+        timeoutMs: STEP_TIMEOUT_MS,
+      },
+    ],
   },
   {
     id: "S3",
@@ -110,19 +116,19 @@ export const SLOTS: SlotDefinition[] = [
     id: "L1",
     name: "L1: Unit",
     stages: ["pre-commit", "pre-push"],
-    target: "root Vitest (>=90/85%) + worker Vitest (>=90/85%)",
+    target: "root bun test (>=90% lines/funcs) + worker bun test (>=90% lines/funcs)",
     steps: [
       {
         label: "root coverage",
         command: "bun run test:coverage",
         timeoutMs: STEP_TIMEOUT_MS,
-        expect: { pattern: /Tests\s+(\d+)\s+passed/, label: "passed tests", min: 1 },
+        expect: { pattern: /(\d+)\s+pass\b/, label: "passed tests", min: 1 },
       },
       {
         label: "worker coverage",
         command: "bun run --cwd worker test:coverage",
         timeoutMs: STEP_TIMEOUT_MS,
-        expect: { pattern: /Tests\s+(\d+)\s+passed/, label: "passed tests", min: 1 },
+        expect: { pattern: /(\d+)\s+pass\b/, label: "passed tests", min: 1 },
       },
     ],
   },

@@ -4,7 +4,7 @@
  * CSV parsing, format detection, and the unified parseImport entry.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   detectImportFormat,
   parse2FAS,
