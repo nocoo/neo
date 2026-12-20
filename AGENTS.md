@@ -11,6 +11,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Backup](docs/02-backup-c
 - Dev (`https://neo.dev.hexly.ai`, `:7026`) uses `.env.local` (Worker: `worker/cloudflare.config.ts`) + README's 4 SQL files in order.
 - E2E (`bun run test:e2e`, `bun run test:e2e:pw`) uses `E2E_SKIP_AUTH=true` + memory store; no D1 creds.
 - Run `bun run build` after TS/Next/bundler upgrades; typecheck misses path resolution and Next/Webpack/Serwist output.
+- Keep `--webpack` on `dev` and `build`: production bundles the Service Worker via `@serwist/next` (`@serwist/webpack-plugin`), and TS 7.0 removed `baseUrl` so `next.config.ts` maps the `@` alias explicitly for Webpack; do not drop `--webpack` without migrating Service Worker bundling.
 
 ## Invariants
 
