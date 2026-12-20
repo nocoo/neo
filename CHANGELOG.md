@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.17] - 2026-12-20
+
+### Changed
+
+- Bump `next` from `16.5.0` to `16.5.3` (#616).
+- Document the `@serwist/next` `--webpack` and TS 7.0 `@` alias constraint in `AGENTS.md`.
+
 ## [1.3.16] - 2026-12-20
 
 ### Changed
