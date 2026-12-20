@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.16] - 2026-12-20
+
+### Changed
+
+- Upgrade `@nocoo/basalt` from `3.6.5` to `3.7.0`.
+- Remove the `[data-slot="sheet-close"]` CSS hide workaround from `app/globals.css` (Basalt 3.7.0 `SidebarDrawer` defaults to `showCloseButton={false}`) while keeping `SidebarToggle mode="dismiss"`.
+- Simplify `components/sidebar.tsx` to structured `SidebarItem` rows inside `SidebarGroup`, removing the manual `railCollapsed` / `Tooltip` / `SidebarIconItem` branch.
+
 ## [1.3.15] - 2026-12-19
 
 ### Changed
