@@ -10,19 +10,12 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarHeader,
-  SidebarIconItem,
   SidebarItem,
   SidebarNav,
   SidebarToggle,
   SidebarUser as SidebarUserRow,
 } from "@nocoo/basalt";
-import { useSidebar } from "@nocoo/basalt/components/sidebar";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@nocoo/basalt/components/tooltip";
+import { TooltipProvider } from "@nocoo/basalt/components/tooltip";
 import { Archive, Key, Settings, Trash2, Wrench } from "@nocoo/basalt/icons";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -63,8 +56,6 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
-
 export interface SidebarUser {
   name: string | null;
   email: string | null;
@@ -90,8 +81,6 @@ function SidebarBody({
   onDismiss?: (() => void) | undefined;
 }) {
   const pathname = usePathname();
-  const { collapsed, peek, peeking } = useSidebar();
-  const railCollapsed = collapsed && !(peek && peeking);
 
   const initials = user.name
     ? user.name
@@ -129,39 +118,20 @@ function SidebarBody({
       </SidebarHeader>
 
       <SidebarNav aria-label="Main navigation">
-        {railCollapsed
-          ? ALL_NAV_ITEMS.map((item) => (
-              <Tooltip key={item.href} delayDuration={0}>
-                <TooltipTrigger asChild>
-                  <SidebarIconItem
-                    href={item.href}
-                    active={isActive(item.href)}
-                    aria-label={item.label}
-                    onClick={onNavigate}
-                  >
-                    <item.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                  </SidebarIconItem>
-                </TooltipTrigger>
-                <TooltipContent side="right" sideOffset={8}>
-                  {item.label}
-                </TooltipContent>
-              </Tooltip>
-            ))
-          : NAV_GROUPS.map((group) => (
-              <SidebarGroup key={group.label} label={group.label} defaultOpen>
-                {group.items.map((item) => (
-                  <SidebarItem
-                    key={item.href}
-                    href={item.href}
-                    active={isActive(item.href)}
-                    onClick={onNavigate}
-                  >
-                    <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                    <span className="flex-1 truncate text-left">{item.label}</span>
-                  </SidebarItem>
-                ))}
-              </SidebarGroup>
+        {NAV_GROUPS.map((group) => (
+          <SidebarGroup key={group.label} label={group.label} defaultOpen>
+            {group.items.map((item) => (
+              <SidebarItem
+                key={item.href}
+                href={item.href}
+                active={isActive(item.href)}
+                icon={<item.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+                label={item.label}
+                onClick={onNavigate}
+              />
             ))}
+          </SidebarGroup>
+        ))}
       </SidebarNav>
 
       <SidebarFooter>

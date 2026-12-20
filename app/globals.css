@@ -42,11 +42,6 @@
   animation: fade-up 0.4s ease-out both;
 }
 
-/* Basalt 3.6.0 SidebarDrawer inherits SheetContent's default close button, overlapping SidebarToggle. */
-[data-slot="sidebar-drawer"] > [data-slot="sheet-close"] {
-  display: none;
-}
-
 /* Basalt 3.6.5 LoginScreen positions actions at fixed top-4/right-4 without PWA safe-area insets. */
 [data-slot="login-screen"] > [data-slot="login-screen-actions"] {
   top: calc(1rem + env(safe-area-inset-top, 0px));

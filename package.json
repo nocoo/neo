@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@auth/core": "^0.41.3",
-    "@nocoo/basalt": "^3.6.5",
+    "@nocoo/basalt": "^3.7.0",
     "@serwist/next": "9.6.0",
     "clsx": "^2.1.1",
     "drizzle-orm": "0.45.4",
