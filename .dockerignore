@@ -36,15 +36,19 @@ worker
 # Git & CI
 .git
 .github
+.githooks
 .gitignore
 .husky
 
 # Misc
 docs
 assets
+drizzle
+migrations
 .gitleaks.toml
 biome.json
 osv-scanner.toml
+LICENSE
 *.md
 **/*.md
 *.pem
@@ -60,6 +64,8 @@ yarn-debug.log*
 bun-debug.log*
 
 # Config files not needed at runtime
+bunfig.toml
+tsconfig.scripts.json
 vitest.config.ts
 playwright.config.ts
 eslint.config.mjs
