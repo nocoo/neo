@@ -3,13 +3,13 @@ FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a904
 WORKDIR /app
 
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile
 
 # ── Stage 2: Build ────────────────────────────────────────────────────
-FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS builder
+FROM deps AS builder
 WORKDIR /app
 
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -19,7 +19,7 @@ ENV NODE_ENV=production
 # (real secret is injected at runtime via environment variables)
 ENV AUTH_SECRET=build-placeholder
 
-RUN bun run build
+RUN bun run build && rm -rf .next/cache
 
 # ── Stage 3: Runner ───────────────────────────────────────────────────
 FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS runner
