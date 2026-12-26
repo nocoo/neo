@@ -42,7 +42,8 @@ test("PWA metadata is emitted in the page head", async ({ page }) => {
   await expect(viewport).toHaveAttribute("content", /initial-scale=1/);
   await expect(viewport).toHaveAttribute("content", /viewport-fit=cover/);
   await expect(viewport).not.toHaveAttribute("content", /user-scalable=no|maximum-scale=1/);
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#7c3aed");
+  // Basalt 3.10+ ThemeProvider syncs meta[name="theme-color"] to the active matte L0 surface (#f2f2f2 light / #131313 dark).
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f2f2f2");
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("sizes", "180x180");
   await expect(page.locator('link[rel="apple-touch-startup-image"]')).toHaveCount(0);
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
