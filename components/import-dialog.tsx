@@ -5,10 +5,16 @@
  */
 
 import { Button } from "@nocoo/basalt/components/button";
-import { Dialog, DialogContent, DialogTitle } from "@nocoo/basalt/components/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@nocoo/basalt/components/dialog";
+import { Field } from "@nocoo/basalt/components/field";
 import { FileDropzone } from "@nocoo/basalt/components/file-dropzone";
 import { Textarea } from "@nocoo/basalt/components/textarea";
-import { X } from "@nocoo/basalt/icons";
 import { useCallback, useRef, useState } from "react";
 import type { ImportFormat, ParsedSecret } from "@/models/types";
 
@@ -84,6 +90,7 @@ export function ImportDialog({
     <Dialog open={open} onOpenChange={(next) => (!next ? onClose() : undefined)}>
       <DialogContent
         size="lg"
+        closeLabel="Close dialog"
         aria-label="Import secrets"
         onOpenAutoFocus={() => {
           triggerFocusRef.current =
@@ -95,45 +102,33 @@ export function ImportDialog({
           if (triggerFocusRef.current?.isConnected) triggerFocusRef.current.focus();
         }}
       >
-        <div className="flex items-center justify-between mb-4">
-          <DialogTitle className="text-lg font-semibold">Import Secrets</DialogTitle>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close dialog">
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
+        <DialogHeader>
+          <DialogTitle>Import Secrets</DialogTitle>
+        </DialogHeader>
 
         <div className="space-y-4">
           {/* File upload */}
-          <div>
-            <FileDropzone
-              label="Import secrets file"
-              description="JSON, text, CSV or RTF import source"
-              accept=".json,.txt,.csv,.rtf"
-              multiple={false}
-              onFilesAccepted={handleFilesAccepted}
-            />
-          </div>
+          <FileDropzone
+            label="Import secrets file"
+            description="JSON, text, CSV or RTF import source"
+            accept=".json,.txt,.csv,.rtf"
+            multiple={false}
+            onFilesAccepted={handleFilesAccepted}
+          />
 
           {/* Or paste content */}
-          <div>
-            <label htmlFor="import-content" className="block text-sm font-medium mb-1">
-              Or paste content
-            </label>
-            <Textarea
-              id="import-content"
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              placeholder="Paste otpauth:// URIs, JSON, or CSV..."
-              rows={4}
-              className="w-full font-mono"
-            />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handlePaste}
-              className="mt-2"
-              disabled={!content.trim()}
-            >
+          <div className="space-y-2">
+            <Field label="Or paste content" htmlFor="import-content">
+              <Textarea
+                id="import-content"
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                placeholder="Paste otpauth:// URIs, JSON, or CSV..."
+                rows={4}
+                className="w-full font-mono"
+              />
+            </Field>
+            <Button variant="outline" size="sm" onClick={handlePaste} disabled={!content.trim()}>
               Parse
             </Button>
           </div>
@@ -165,22 +160,22 @@ export function ImportDialog({
           )}
 
           {error && (
-            <p className="text-sm text-basalt-destructive" role="alert">
+            <p className="text-sm text-basalt-danger" role="alert">
               {error}
             </p>
           )}
-
-          <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" onClick={onClose}>
-              Cancel
-            </Button>
-            <Button onClick={handleImport} disabled={parsedSecrets.length === 0 || busy}>
-              {busy
-                ? "Importing..."
-                : `Import ${parsedSecrets.length} Secret${parsedSecrets.length !== 1 ? "s" : ""}`}
-            </Button>
-          </div>
         </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button onClick={handleImport} disabled={parsedSecrets.length === 0 || busy}>
+            {busy
+              ? "Importing..."
+              : `Import ${parsedSecrets.length} Secret${parsedSecrets.length !== 1 ? "s" : ""}`}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

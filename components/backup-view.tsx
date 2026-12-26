@@ -9,8 +9,11 @@
  *   3. Restore — upload ZIP + encryption key → POST /api/backup/restore
  */
 
+import { Banner } from "@nocoo/basalt/components/banner";
 import { Button } from "@nocoo/basalt/components/button";
+import { FileDropzone } from "@nocoo/basalt/components/file-dropzone";
 import { Input } from "@nocoo/basalt/components/input";
+import { Label } from "@nocoo/basalt/components/label";
 import { LayerCard } from "@nocoo/basalt/components/layer-card";
 import {
   AlertTriangle,
@@ -23,8 +26,9 @@ import {
   Send,
   Upload,
 } from "@nocoo/basalt/icons";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useDashboardState } from "@/contexts/dashboard-context";
+import { cn } from "@/lib/utils";
 import { formatFileSize, formatTimeAgo } from "@/models/backy";
 import { useBackupViewModel } from "@/viewmodels/useBackupViewModel";
 
@@ -33,88 +37,70 @@ import { useBackupViewModel } from "@/viewmodels/useBackupViewModel";
 export function BackupView() {
   const vm = useBackupViewModel();
   const { encryptionEnabled } = useDashboardState();
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [restoreKey, setRestoreKey] = useState("");
 
-  const handleFileRestore = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const handleFilesRestore = async (files: File[]) => {
+    const file = files[0];
     if (!file || !restoreKey) return;
 
     await vm.handleRestore(file, restoreKey);
     setRestoreKey("");
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
   };
 
   return (
     <div className="space-y-6">
       {/* Error banner */}
       {vm.error && (
-        <div
-          className="rounded-lg bg-basalt-destructive/10 px-4 py-3 text-sm text-basalt-destructive"
+        <Banner
+          tone="danger"
+          size="sm"
           role="alert"
+          action={
+            <Banner.Action variant="ghost" onClick={vm.clearError}>
+              Dismiss
+            </Banner.Action>
+          }
         >
           {vm.error}
-          <Button variant="link" size="sm" onClick={vm.clearError} className="ml-2 cursor-pointer">
-            Dismiss
-          </Button>
-        </div>
+        </Banner>
       )}
 
       {/* Encryption key warning */}
       {!encryptionEnabled && (
-        <div
-          className="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/30 p-4"
+        <Banner
+          tone="warning"
+          icon={<AlertTriangle />}
+          title="Encryption key required"
+          description="Set up your encryption key in Settings before creating or restoring backups."
           data-testid="encryption-warning"
-        >
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
-            <div>
-              <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
-                Encryption key required
-              </p>
-              <p className="text-xs text-amber-700 dark:text-amber-300">
-                Set up your encryption key in Settings before creating or restoring backups.
-              </p>
-            </div>
-          </div>
-        </div>
+        />
       )}
 
       {/* Legacy migration banner */}
       {vm.legacyBackupCount > 0 && (
-        <div
-          className="rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/30 p-4"
-          data-testid="legacy-migration-banner"
-        >
-          <div className="flex items-start gap-3">
-            <Database className="h-5 w-5 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
-            <div>
-              <p className="text-sm font-medium text-blue-800 dark:text-blue-200">
-                {vm.legacyBackupCount} exportable legacy backup{vm.legacyBackupCount > 1 ? "s" : ""}{" "}
-                found
-              </p>
-              <p className="text-xs text-blue-700 dark:text-blue-300">
-                Export your old backups as encrypted archives before they are removed.
-              </p>
+        <Banner
+          tone="info"
+          icon={<Database />}
+          title={`${vm.legacyBackupCount} exportable legacy backup${vm.legacyBackupCount > 1 ? "s" : ""} found`}
+          description={
+            <div className="space-y-2">
+              <p>Export your old backups as encrypted archives before they are removed.</p>
               <a
                 href="/api/backup/migrate"
-                className={`inline-flex items-center gap-1 mt-2 text-xs font-medium text-blue-700 dark:text-blue-300 hover:underline ${!encryptionEnabled ? "pointer-events-none opacity-50" : ""}`}
+                className={cn(
+                  "inline-flex items-center gap-1 text-basalt-sm font-medium underline-offset-4 hover:underline",
+                  !encryptionEnabled && "pointer-events-none opacity-50",
+                )}
                 data-testid="legacy-export-link"
               >
-                <Download className="h-3.5 w-3.5" />
+                <Download className="size-basalt-icon" />
                 Export All Legacy Backups
               </a>
-              {!encryptionEnabled && (
-                <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
-                  Set up your encryption key in Settings first.
-                </p>
-              )}
+              {!encryptionEnabled && <p>Set up your encryption key in Settings first.</p>}
             </div>
-          </div>
-        </div>
+          }
+          data-testid="legacy-migration-banner"
+        />
       )}
 
       {/* Create & Download */}
@@ -128,11 +114,11 @@ export function BackupView() {
         </p>
         <Button
           size="sm"
+          icon={<Download />}
           onClick={() => vm.handleDownloadArchive()}
           disabled={vm.busy || !encryptionEnabled}
           data-testid="download-archive-btn"
         >
-          <Download className="h-4 w-4 mr-1" />
           Download Encrypted Archive
         </Button>
       </LayerCard>
@@ -150,49 +136,45 @@ export function BackupView() {
         <div className="flex items-center gap-2 mb-4">
           <Button
             size="sm"
+            icon={<Send />}
             onClick={() => vm.handlePushToBacky()}
             disabled={vm.busy || !encryptionEnabled}
             data-testid="push-backy-btn"
           >
-            <Send className="h-4 w-4 mr-1" />
             Push Backup
           </Button>
           <Button
             variant="outline"
             size="sm"
+            icon={<RefreshCw />}
             onClick={() => vm.refreshHistory()}
             disabled={vm.busy}
           >
-            <RefreshCw className="h-4 w-4 mr-1" />
             Refresh History
           </Button>
         </div>
 
         {/* Push result */}
         {vm.lastPushResult && (
-          <div
-            className="rounded-md border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/30 px-4 py-3 text-sm"
+          <Banner
+            tone="success"
+            size="sm"
+            icon={<Check />}
+            title={vm.lastPushResult.message}
+            {...(vm.lastPushResult.request
+              ? {
+                  description: `${vm.lastPushResult.request.secretCount} secrets · ${formatFileSize(vm.lastPushResult.request.fileSizeBytes)} · ${vm.lastPushResult.durationMs}ms`,
+                }
+              : {})}
             data-testid="push-result"
-          >
-            <div className="flex items-center gap-2 text-green-700 dark:text-green-300">
-              <Check className="h-4 w-4" />
-              <span>{vm.lastPushResult.message}</span>
-            </div>
-            {vm.lastPushResult.request && (
-              <p className="text-xs text-green-600 dark:text-green-400 mt-1">
-                {vm.lastPushResult.request.secretCount} secrets ·{" "}
-                {formatFileSize(vm.lastPushResult.request.fileSizeBytes)} ·{" "}
-                {vm.lastPushResult.durationMs}ms
-              </p>
-            )}
-          </div>
+          />
         )}
 
         {/* History */}
         {vm.history && vm.history.recent_backups.length > 0 && (
           <div className="mt-4">
             <h3 className="text-sm font-medium mb-2">Recent Backups</h3>
-            <ul className="space-y-1.5" aria-label="Backup history">
+            <ul className="space-y-2" aria-label="Backup history">
               {vm.history.recent_backups.slice(0, 5).map((entry) => (
                 <li
                   key={entry.id}
@@ -225,12 +207,10 @@ export function BackupView() {
           Upload an encrypted ZIP archive and enter the encryption key to restore secrets.
         </p>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {/* Encryption key input */}
           <div className="space-y-2">
-            <label htmlFor="restore-key" className="block text-sm font-medium">
-              Encryption Key
-            </label>
+            <Label htmlFor="restore-key">Encryption Key</Label>
             <div className="flex items-center gap-2">
               <Key className="h-4 w-4 text-basalt-muted-foreground shrink-0" />
               <Input
@@ -246,41 +226,27 @@ export function BackupView() {
             </div>
           </div>
 
-          {/* Upload button */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={vm.busy || !restoreKey}
-            data-testid="restore-upload-btn"
-          >
-            <Upload className="h-4 w-4 mr-1" />
-            Upload & Restore
-          </Button>
-          <input
-            ref={fileInputRef}
-            type="file"
+          {/* Archive dropzone */}
+          <FileDropzone
+            label="Encrypted backup archive"
+            description="Select or drop a .zip archive encrypted with the key above"
             accept=".zip"
-            className="hidden"
-            onChange={handleFileRestore}
-            data-testid="restore-file-input"
+            multiple={false}
+            disabled={vm.busy || !restoreKey}
+            browseLabel="Upload & Restore"
+            onFilesAccepted={handleFilesRestore}
           />
 
           {/* Restore result */}
           {vm.lastRestoreResult && (
-            <div
-              className="rounded-md border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/30 px-4 py-3 text-sm"
+            <Banner
+              tone="success"
+              size="sm"
+              icon={<Check />}
+              title="Restore complete"
+              description={`${vm.lastRestoreResult.imported} imported · ${vm.lastRestoreResult.skipped} skipped · ${vm.lastRestoreResult.duplicates} duplicates`}
               data-testid="restore-result"
-            >
-              <div className="flex items-center gap-2 text-green-700 dark:text-green-300">
-                <Check className="h-4 w-4" />
-                <span>Restore complete</span>
-              </div>
-              <p className="text-xs text-green-600 dark:text-green-400 mt-1">
-                {vm.lastRestoreResult.imported} imported · {vm.lastRestoreResult.skipped} skipped ·{" "}
-                {vm.lastRestoreResult.duplicates} duplicates
-              </p>
-            </div>
+            />
           )}
         </div>
       </LayerCard>

@@ -6,7 +6,14 @@
 
 import { Button } from "@nocoo/basalt/components/button";
 import { CodeBlock } from "@nocoo/basalt/components/code";
-import { Dialog, DialogContent, DialogTitle } from "@nocoo/basalt/components/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@nocoo/basalt/components/dialog";
+import { Field } from "@nocoo/basalt/components/field";
 import {
   Select,
   SelectContent,
@@ -14,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@nocoo/basalt/components/select";
-import { Check, Copy, Download, X } from "@nocoo/basalt/icons";
+import { Check, Copy, Download } from "@nocoo/basalt/icons";
 import { useCallback, useRef, useState } from "react";
 import type { ExportFormat } from "@/models/types";
 
@@ -86,6 +93,7 @@ export function ExportDialog({
   return (
     <Dialog open={open} onOpenChange={(next) => (!next ? onClose() : undefined)}>
       <DialogContent
+        closeLabel="Close dialog"
         aria-label="Export secrets"
         onOpenAutoFocus={() => {
           triggerFocusRef.current =
@@ -97,35 +105,29 @@ export function ExportDialog({
           if (triggerFocusRef.current?.isConnected) triggerFocusRef.current.focus();
         }}
       >
-        <div className="flex items-center justify-between mb-4">
-          <DialogTitle className="text-lg font-semibold">Export Secrets</DialogTitle>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close dialog">
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
+        <DialogHeader>
+          <DialogTitle>Export Secrets</DialogTitle>
+        </DialogHeader>
 
         <div className="space-y-4">
           {/* Format selection */}
-          <div>
-            <label htmlFor="export-format" className="block text-sm font-medium mb-1">
-              Export Format
-            </label>
-            <Select
-              value={selectedFormat}
-              onValueChange={(value) => setSelectedFormat(value as ExportFormat)}
-            >
+          <Select
+            value={selectedFormat}
+            onValueChange={(value) => setSelectedFormat(value as ExportFormat)}
+          >
+            <Field label="Export Format" htmlFor="export-format">
               <SelectTrigger id="export-format" aria-label="Export Format">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
-                {EXPORT_FORMATS.map((format) => (
-                  <SelectItem key={format.value} value={format.value}>
-                    {format.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+            </Field>
+            <SelectContent>
+              {EXPORT_FORMATS.map((format) => (
+                <SelectItem key={format.value} value={format.value}>
+                  {format.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
           <Button onClick={handleExport} className="w-full">
             Generate Export
@@ -137,16 +139,15 @@ export function ExportDialog({
               <div className="flex items-center justify-between mb-1">
                 <span className="text-sm font-medium">Output</span>
                 <div className="flex gap-1">
-                  <Button variant="ghost" size="sm" onClick={handleCopy}>
-                    {copied ? (
-                      <Check className="h-3.5 w-3.5 mr-1" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5 mr-1" />
-                    )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={copied ? <Check /> : <Copy />}
+                    onClick={handleCopy}
+                  >
                     {copied ? "Copied" : "Copy"}
                   </Button>
-                  <Button variant="ghost" size="sm" onClick={handleDownload}>
-                    <Download className="h-3.5 w-3.5 mr-1" />
+                  <Button variant="ghost" size="sm" icon={<Download />} onClick={handleDownload}>
                     Download
                   </Button>
                 </div>
@@ -158,17 +159,17 @@ export function ExportDialog({
           )}
 
           {error && (
-            <p className="text-sm text-basalt-destructive" role="alert">
+            <p className="text-sm text-basalt-danger" role="alert">
               {error}
             </p>
           )}
-
-          <div className="flex justify-end pt-2">
-            <Button variant="outline" onClick={onClose}>
-              Close
-            </Button>
-          </div>
         </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>
+            Close
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
