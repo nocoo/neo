@@ -60,18 +60,16 @@ export function DeleteConfirmDialog({
         }}
       >
         <AlertDialogHeader>
-          <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-basalt-destructive/10">
-              <AlertTriangle className="h-5 w-5 text-basalt-destructive" />
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-basalt-full bg-basalt-danger-tint">
+              <AlertTriangle className="h-5 w-5 text-basalt-danger" />
             </div>
-            <AlertDialogTitle className="text-lg font-semibold">Delete Secret</AlertDialogTitle>
+            <AlertDialogTitle>Delete Secret</AlertDialogTitle>
           </div>
-          <AlertDialogDescription className="text-sm text-basalt-muted-foreground">
-            The secret will be moved to Recycle Bin.
-          </AlertDialogDescription>
+          <AlertDialogDescription>The secret will be moved to Recycle Bin.</AlertDialogDescription>
         </AlertDialogHeader>
 
-        <p className="text-sm mb-6">
+        <p className="text-sm">
           Are you sure you want to delete <strong>{secretName}</strong>?
         </p>
 

@@ -14,13 +14,13 @@ export default function ToolsLoading() {
           <LayerCard key={`skeleton-${i}`} padding="lg" className="space-y-3">
             {/* Icon + title */}
             <div className="flex items-center gap-2">
-              <Skeleton className="h-5 w-5 rounded" />
-              <Skeleton className="h-5 w-20" />
+              <Skeleton variant="block" width="1.25rem" height="1.25rem" />
+              <Skeleton width="5rem" height="1.25rem" />
             </div>
             {/* Description */}
-            <Skeleton className="h-4 w-full" />
+            <Skeleton width="100%" height="1rem" />
             {/* Button */}
-            <Skeleton className="h-10 w-full rounded-lg" />
+            <Skeleton variant="block" width="100%" height="2.5rem" />
           </LayerCard>
         ))}
       </div>

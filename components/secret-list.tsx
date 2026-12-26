@@ -4,6 +4,7 @@
  * Supports keyboard navigation via roving selectedIndex.
  */
 
+import { Empty } from "@nocoo/basalt/components/empty";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SecretCard } from "@/components/secret-card";
 import type { OtpResult, Secret } from "@/models/types";
@@ -129,13 +130,13 @@ export function SecretList({
     <div>
       {/* Grid */}
       {secrets.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 text-center">
-          <p className="text-sm text-basalt-muted-foreground">
-            {searchQuery
+        <Empty
+          title={
+            searchQuery
               ? "No secrets match your search."
-              : "No secrets yet. Add your first secret to get started."}
-          </p>
-        </div>
+              : "No secrets yet. Add your first secret to get started."
+          }
+        />
       ) : (
         <ul
           ref={gridRef}

@@ -10,10 +10,10 @@ export default function SecretsLoading() {
     <div className="space-y-6">
       {/* Search + actions */}
       <div className="flex items-center gap-2">
-        <Skeleton className="h-10 flex-1 rounded-lg" />
-        <Skeleton className="h-10 w-10 rounded-lg" />
-        <Skeleton className="h-10 w-10 rounded-lg" />
-        <Skeleton className="h-10 w-10 rounded-lg" />
+        <Skeleton variant="block" width="auto" height="2.5rem" className="flex-1" />
+        <Skeleton variant="block" width="2.5rem" height="2.5rem" />
+        <Skeleton variant="block" width="2.5rem" height="2.5rem" />
+        <Skeleton variant="block" width="2.5rem" height="2.5rem" />
       </div>
 
       {/* Secret card grid skeleton */}
@@ -22,16 +22,16 @@ export default function SecretsLoading() {
           <LayerCard key={`skeleton-${i}`} padding="lg" className="space-y-3">
             {/* Issuer row */}
             <div className="flex items-center gap-2">
-              <Skeleton className="h-8 w-8 rounded-lg" />
-              <div className="flex-1 space-y-1.5">
-                <Skeleton className="h-3 w-20" />
-                <Skeleton className="h-3 w-28" />
+              <Skeleton variant="block" width="2rem" height="2rem" />
+              <div className="flex-1 space-y-2">
+                <Skeleton width="5rem" height="0.75rem" />
+                <Skeleton width="7rem" height="0.75rem" />
               </div>
             </div>
             {/* OTP code */}
-            <Skeleton className="h-8 w-32" />
+            <Skeleton width="8rem" height="2rem" />
             {/* Progress bar */}
-            <Skeleton className="h-1.5 w-full rounded-full" />
+            <Skeleton width="100%" height="0.25rem" />
           </LayerCard>
         ))}
       </div>

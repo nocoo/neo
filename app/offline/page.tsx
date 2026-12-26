@@ -16,7 +16,7 @@ export default function OfflinePage() {
     >
       <div className="text-center space-y-6 max-w-md">
         <div className="flex justify-center">
-          <div className="rounded-full bg-basalt-muted p-6">
+          <div className="rounded-basalt-full bg-basalt-well shadow-basalt-well p-6">
             <WifiOff className="h-12 w-12 text-basalt-muted-foreground" />
           </div>
         </div>
@@ -30,8 +30,7 @@ export default function OfflinePage() {
         </div>
 
         <div className="space-y-3">
-          <Button onClick={() => window.location.reload()} className="w-full">
-            <RefreshCw className="mr-2 h-4 w-4" />
+          <Button onClick={() => window.location.reload()} icon={<RefreshCw />} className="w-full">
             Try Again
           </Button>
 

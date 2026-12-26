@@ -14,8 +14,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@nocoo/basalt/components/alert-dialog";
+import { Banner } from "@nocoo/basalt/components/banner";
 import { Button } from "@nocoo/basalt/components/button";
+import { Empty } from "@nocoo/basalt/components/empty";
 import { InputGroup } from "@nocoo/basalt/components/input-group";
+import { Kbd } from "@nocoo/basalt/components/kbd";
 import { AlertTriangle, Search, Trash2, Undo2, X } from "@nocoo/basalt/icons";
 import { useCallback, useRef, useState } from "react";
 import { CARD_THEMES, resolveThemeKey } from "@/components/secret-card";
@@ -61,15 +64,13 @@ function ConfirmDialog({
         }}
       >
         <AlertDialogHeader>
-          <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-basalt-destructive/10">
-              <AlertTriangle className="h-5 w-5 text-basalt-destructive" />
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-basalt-full bg-basalt-danger-tint">
+              <AlertTriangle className="h-5 w-5 text-basalt-danger" />
             </div>
-            <AlertDialogTitle className="text-lg font-semibold">{title}</AlertDialogTitle>
+            <AlertDialogTitle>{title}</AlertDialogTitle>
           </div>
-          <AlertDialogDescription className="text-sm text-basalt-muted-foreground">
-            {description}
-          </AlertDialogDescription>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={onClose}>Cancel</AlertDialogCancel>
@@ -114,9 +115,15 @@ function DeletedSecretRow({
     : "—";
 
   return (
-    <div className="group flex items-center gap-3 rounded-lg border border-basalt-border px-4 py-3 transition-colors hover:bg-basalt-accent/50">
+    <div className="group flex items-center gap-3 rounded-basalt-md border border-basalt-border px-4 py-3 transition-colors hover:bg-basalt-hover">
       {/* Color dot */}
-      <div className={cn("h-3 w-3 shrink-0 rounded-full", theme.bg)} />
+      <div
+        className={cn(
+          "h-3 w-3 shrink-0 rounded-basalt-full",
+          theme.bg,
+          theme.key === "white" && "ring-1 ring-basalt-border",
+        )}
+      />
 
       {/* Info */}
       <div className="flex-1 min-w-0">
@@ -131,8 +138,7 @@ function DeletedSecretRow({
       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <Button
           variant="ghost"
-          size="icon"
-          className="h-8 w-8"
+          size="icon-sm"
           onClick={() => onRestore(secret.id)}
           disabled={busy}
           title="Restore"
@@ -142,8 +148,8 @@ function DeletedSecretRow({
         </Button>
         <Button
           variant="ghost"
-          size="icon"
-          className="h-8 w-8 text-basalt-destructive hover:text-basalt-destructive"
+          size="icon-sm"
+          className="text-basalt-danger hover:text-basalt-danger"
           onClick={() => onPermanentDelete(secret.id)}
           disabled={busy}
           title="Permanently delete"
@@ -202,19 +208,17 @@ export function RecycleBinView({ initialSecrets }: { initialSecrets: Secret[] })
                 <X className="h-4 w-4" />
               </InputGroup.Button>
             )}
-            <kbd className="hidden sm:inline-flex h-5 items-center gap-0.5 rounded border border-basalt-border bg-basalt-muted px-1.5 text-[10px] font-medium text-basalt-muted-foreground">
-              ⌘K
-            </kbd>
+            <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
           </InputGroup.Addon>
         </InputGroup>
         {vm.deletedSecrets.length > 0 && (
           <Button
             variant="destructive"
             size="sm"
+            icon={<Trash2 />}
             onClick={() => setShowEmptyConfirm(true)}
             disabled={vm.busy}
           >
-            <Trash2 className="mr-1.5 h-4 w-4" />
             Empty Bin
           </Button>
         )}
@@ -222,15 +226,18 @@ export function RecycleBinView({ initialSecrets }: { initialSecrets: Secret[] })
 
       {/* Error banner */}
       {vm.error && (
-        <div
-          className="rounded-lg bg-basalt-destructive/10 px-4 py-3 text-sm text-basalt-destructive"
+        <Banner
+          tone="danger"
+          size="sm"
           role="alert"
+          action={
+            <Banner.Action variant="ghost" onClick={vm.clearError}>
+              Dismiss
+            </Banner.Action>
+          }
         >
           {vm.error}
-          <Button variant="link" size="sm" onClick={vm.clearError} className="ml-2 cursor-pointer">
-            Dismiss
-          </Button>
-        </div>
+        </Banner>
       )}
 
       {/* Loading */}
@@ -242,12 +249,10 @@ export function RecycleBinView({ initialSecrets }: { initialSecrets: Secret[] })
 
       {/* Deleted secrets list */}
       {!vm.loading && vm.filteredSecrets.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 text-center">
-          <Trash2 className="h-10 w-10 text-basalt-muted-foreground/30 mb-3" />
-          <p className="text-sm text-basalt-muted-foreground">
-            {vm.searchQuery ? "No deleted secrets match your search." : "Recycle bin is empty."}
-          </p>
-        </div>
+        <Empty
+          icon={<Trash2 />}
+          title={vm.searchQuery ? "No deleted secrets match your search." : "Recycle bin is empty."}
+        />
       ) : (
         !vm.loading && (
           <ul className="flex flex-col gap-2" aria-label="Deleted secrets list">

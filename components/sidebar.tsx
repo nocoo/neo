@@ -96,11 +96,9 @@ function SidebarBody({
   }
 
   const userAvatar = (
-    <Avatar className="h-9 w-9">
+    <Avatar>
       {user.image && <AvatarImage src={user.image} alt={user.name ?? "User"} />}
-      <AvatarFallback className="bg-basalt-accent text-xs font-medium text-basalt-accent-foreground">
-        {initials}
-      </AvatarFallback>
+      <AvatarFallback>{initials}</AvatarFallback>
     </Avatar>
   );
 

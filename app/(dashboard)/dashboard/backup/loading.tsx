@@ -9,7 +9,7 @@ export default function BackupLoading() {
   return (
     <div className="space-y-6">
       {/* Warning banner skeleton */}
-      <Skeleton className="h-20 w-full rounded-lg" />
+      <Skeleton variant="block" width="100%" height="5rem" />
 
       {/* Action cards grid */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -17,14 +17,14 @@ export default function BackupLoading() {
           <LayerCard key={`skeleton-${i}`} padding="lg" className="space-y-4">
             {/* Icon + title */}
             <div className="flex items-center gap-3">
-              <Skeleton className="h-10 w-10 rounded-lg" />
-              <div className="space-y-1.5">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-3 w-40" />
+              <Skeleton variant="block" width="2.5rem" height="2.5rem" />
+              <div className="space-y-2">
+                <Skeleton width="6rem" height="1rem" />
+                <Skeleton width="10rem" height="0.75rem" />
               </div>
             </div>
             {/* Button */}
-            <Skeleton className="h-10 w-full rounded-lg" />
+            <Skeleton variant="block" width="100%" height="2.5rem" />
           </LayerCard>
         ))}
       </div>
@@ -32,16 +32,16 @@ export default function BackupLoading() {
       {/* Backy status card skeleton */}
       <LayerCard padding="lg" className="space-y-4">
         <div className="flex items-center gap-3">
-          <Skeleton className="h-10 w-10 rounded-lg" />
-          <div className="space-y-1.5">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="h-3 w-48" />
+          <Skeleton variant="block" width="2.5rem" height="2.5rem" />
+          <div className="space-y-2">
+            <Skeleton width="8rem" height="1rem" />
+            <Skeleton width="12rem" height="0.75rem" />
           </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Skeleton className="h-16 rounded-lg" />
-          <Skeleton className="h-16 rounded-lg" />
-          <Skeleton className="h-16 rounded-lg" />
+          <Skeleton variant="block" width="100%" height="4rem" />
+          <Skeleton variant="block" width="100%" height="4rem" />
+          <Skeleton variant="block" width="100%" height="4rem" />
         </div>
       </LayerCard>
     </div>

@@ -4,6 +4,7 @@
  * ToolsView — developer tools for import/export and OTP testing.
  */
 
+import { Banner } from "@nocoo/basalt/components/banner";
 import { Button } from "@nocoo/basalt/components/button";
 import { Input } from "@nocoo/basalt/components/input";
 import { LayerCard } from "@nocoo/basalt/components/layer-card";
@@ -41,20 +42,18 @@ export function ToolsView() {
     <div className="space-y-6">
       {/* Error banner */}
       {devTools.error && (
-        <div
-          className="rounded-lg bg-basalt-destructive/10 px-4 py-3 text-sm text-basalt-destructive"
+        <Banner
+          tone="danger"
+          size="sm"
           role="alert"
+          action={
+            <Banner.Action variant="ghost" onClick={devTools.clearError}>
+              Dismiss
+            </Banner.Action>
+          }
         >
           {devTools.error}
-          <Button
-            variant="link"
-            size="sm"
-            onClick={devTools.clearError}
-            className="ml-2 cursor-pointer"
-          >
-            Dismiss
-          </Button>
-        </div>
+        </Banner>
       )}
 
       {/* Tool cards */}

@@ -4,9 +4,11 @@
  * SettingsView — user preferences, encryption key management, and Backy config.
  */
 
+import { Banner } from "@nocoo/basalt/components/banner";
 import { Button } from "@nocoo/basalt/components/button";
 import { CodeBlock } from "@nocoo/basalt/components/code";
 import { Input } from "@nocoo/basalt/components/input";
+import { Label } from "@nocoo/basalt/components/label";
 import { LayerCard } from "@nocoo/basalt/components/layer-card";
 import {
   Check,
@@ -75,15 +77,18 @@ export function SettingsView() {
     <div className="space-y-6">
       {/* Error banner */}
       {vm.error && (
-        <div
-          className="rounded-lg bg-basalt-destructive/10 px-4 py-3 text-sm text-basalt-destructive"
+        <Banner
+          tone="danger"
+          size="sm"
           role="alert"
+          action={
+            <Banner.Action variant="ghost" onClick={vm.clearError}>
+              Dismiss
+            </Banner.Action>
+          }
         >
           {vm.error}
-          <Button variant="link" size="sm" onClick={vm.clearError} className="ml-2 cursor-pointer">
-            Dismiss
-          </Button>
-        </div>
+        </Banner>
       )}
 
       {/* Encryption Key Management */}
@@ -96,7 +101,10 @@ export function SettingsView() {
         {vm.encryptionEnabled && vm.encryptionKey ? (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-green-600" data-testid="encryption-status">
+              <span
+                className="text-sm font-medium text-basalt-success"
+                data-testid="encryption-status"
+              >
                 Enabled
               </span>
             </div>
@@ -113,18 +121,18 @@ export function SettingsView() {
                   {vm.keyRevealed ? vm.encryptionKey : "••••••••••••••••••••••••"}
                 </CodeBlock>
                 <Button
-                  variant="outline"
-                  size="sm"
+                  variant="ghost"
+                  size="icon"
                   onClick={vm.handleToggleKeyReveal}
                   aria-label={vm.keyRevealed ? "Hide key" : "Reveal key"}
                 >
                   {vm.keyRevealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleCopyKey} aria-label="Copy key">
+                <Button variant="ghost" size="icon" onClick={handleCopyKey} aria-label="Copy key">
                   {keyCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 </Button>
               </div>
-              <p className="text-xs text-amber-600 dark:text-amber-400">
+              <p className="text-xs text-basalt-warning">
                 Save this key externally. If lost, encrypted backups cannot be restored.
               </p>
             </div>
@@ -134,11 +142,11 @@ export function SettingsView() {
               <Button
                 variant="outline"
                 size="sm"
+                icon={<RefreshCw />}
                 onClick={vm.handleGenerateKey}
                 disabled={vm.busy}
                 data-testid="regenerate-key-btn"
               >
-                <RefreshCw className="h-4 w-4 mr-1" />
                 Regenerate Key
               </Button>
               <p className="text-xs text-basalt-muted-foreground mt-1">
@@ -167,9 +175,9 @@ export function SettingsView() {
               onClick={vm.handleGenerateKey}
               disabled={vm.busy}
               size="sm"
+              icon={<Key />}
               data-testid="generate-key-btn"
             >
-              <Key className="h-4 w-4 mr-1" />
               Generate Encryption Key
             </Button>
           </div>
@@ -189,9 +197,7 @@ export function SettingsView() {
         <div className="space-y-4">
           {/* Webhook URL */}
           <div className="space-y-2">
-            <label htmlFor="backy-url" className="block text-sm font-medium">
-              Webhook URL
-            </label>
+            <Label htmlFor="backy-url">Webhook URL</Label>
             <Input
               id="backy-url"
               type="url"
@@ -205,9 +211,7 @@ export function SettingsView() {
 
           {/* API Key */}
           <div className="space-y-2">
-            <label htmlFor="backy-api-key" className="block text-sm font-medium">
-              API Key
-            </label>
+            <Label htmlFor="backy-api-key">API Key</Label>
             {vm.backyMaskedApiKey && !backyApiKey ? (
               <div className="flex items-center gap-2">
                 <CodeBlock copyable={false} className="flex-1">
@@ -255,12 +259,12 @@ export function SettingsView() {
               Test Connection
             </Button>
             {connectionTestResult === "success" && (
-              <span className="text-sm text-green-600" data-testid="connection-success">
+              <span className="text-sm text-basalt-success" data-testid="connection-success">
                 Connected
               </span>
             )}
             {connectionTestResult === "error" && (
-              <span className="text-sm text-basalt-destructive" data-testid="connection-error">
+              <span className="text-sm text-basalt-danger" data-testid="connection-error">
                 Failed
               </span>
             )}
@@ -282,20 +286,20 @@ export function SettingsView() {
                 <Button
                   variant="outline"
                   size="sm"
+                  icon={<RefreshCw />}
                   onClick={vm.handleGeneratePullWebhook}
                   disabled={vm.busy}
                 >
-                  <RefreshCw className="h-4 w-4 mr-1" />
                   Regenerate
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
+                  icon={<Trash2 />}
                   onClick={vm.handleRevokePullWebhook}
                   disabled={vm.busy}
                   data-testid="revoke-pull-key-btn"
                 >
-                  <Trash2 className="h-4 w-4 mr-1" />
                   Revoke
                 </Button>
               </div>
@@ -304,11 +308,11 @@ export function SettingsView() {
             <Button
               variant="outline"
               size="sm"
+              icon={<Key />}
               onClick={vm.handleGeneratePullWebhook}
               disabled={vm.busy}
               data-testid="generate-pull-key-btn"
             >
-              <Key className="h-4 w-4 mr-1" />
               Generate Pull Key
             </Button>
           )}

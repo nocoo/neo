@@ -5,8 +5,10 @@
  * with all the presentation components.
  */
 
+import { Banner } from "@nocoo/basalt/components/banner";
 import { Button } from "@nocoo/basalt/components/button";
 import { InputGroup } from "@nocoo/basalt/components/input-group";
+import { Kbd } from "@nocoo/basalt/components/kbd";
 import { Download, Plus, Search, Upload, X } from "@nocoo/basalt/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DeleteConfirmDialog } from "@/components/delete-confirm-dialog";
@@ -114,14 +116,12 @@ export function SecretsView() {
                 <X className="h-4 w-4" />
               </InputGroup.Button>
             )}
-            <kbd className="hidden sm:inline-flex h-5 items-center gap-0.5 rounded border border-basalt-border bg-basalt-muted px-1.5 text-[10px] font-medium text-basalt-muted-foreground">
-              ⌘K
-            </kbd>
+            <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
           </InputGroup.Addon>
         </InputGroup>
         <Button
           ref={importTriggerRef}
-          variant="outline"
+          variant="ghost"
           size="icon"
           onClick={() => setShowImport(true)}
           title="Import"
@@ -130,7 +130,7 @@ export function SecretsView() {
         </Button>
         <Button
           ref={exportTriggerRef}
-          variant="outline"
+          variant="ghost"
           size="icon"
           onClick={() => setShowExport(true)}
           title="Export"
@@ -149,15 +149,18 @@ export function SecretsView() {
 
       {/* Error banner */}
       {vm.error && (
-        <div
-          className="rounded-lg bg-basalt-destructive/10 px-4 py-3 text-sm text-basalt-destructive"
+        <Banner
+          tone="danger"
+          size="sm"
           role="alert"
+          action={
+            <Banner.Action variant="ghost" onClick={vm.clearError}>
+              Dismiss
+            </Banner.Action>
+          }
         >
           {vm.error}
-          <Button variant="link" size="sm" onClick={vm.clearError} className="ml-2 cursor-pointer">
-            Dismiss
-          </Button>
-        </div>
+        </Banner>
       )}
 
       {/* Secret list */}
