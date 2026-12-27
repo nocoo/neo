@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.18] - 2026-12-27
+
+### Changed
+
+- Migrate production container image to Bun 1.5 AOT single-binary compilation on `gcr.io/distroless/cc-debian13:nonroot` (`USER 65532:65532`) with built-in `--version` and `--healthcheck` CLI entrypoint (`scripts/container-main.ts`) and `HEALTHCHECK`.
+- Disable runtime `/_next/image` transcoding (`images: { unoptimized: true }`) with `--external sharp` and set `cacheMaxMemorySize: 0` in `next.config.ts`.
+- Switch production deploy verification in `pipeline.yml` from `bun -e` to `/app/neo --healthcheck`, and expand `P1: Package` smoke checks in `quality-slots.yml` to verify `--read-only --cap-drop ALL`, `--version`, `--healthcheck`, `/`, `/_next/static/*`, `/sw.js`, `/manifest.webmanifest`, and logo assets.
+
 ## [1.3.17] - 2026-12-20
 
 ### Changed
