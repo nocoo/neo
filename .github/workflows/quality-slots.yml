@@ -326,10 +326,13 @@ jobs:
           tags: neo-ci-smoke
           cache-from: type=gha,scope=neo-app
           cache-to: ${{ github.ref == 'refs/heads/main' && 'type=gha,mode=max,scope=neo-app' || '' }}
-      - name: Start the image and verify /api/live
+      - name: Start the image and verify runtime contract
         run: |
           set -euo pipefail
+          expected_version=$(grep -m1 '"version"' package.json | sed -E 's/.*"version": *"([^"]+)".*/\1/')
           docker run --detach --name neo-ci-smoke \
+            --read-only \
+            --cap-drop ALL \
             --publish 17027:7026 \
             --env AUTH_SECRET=ci-smoke-secret \
             --env AUTH_URL=http://127.0.0.1:17027 \
@@ -341,16 +344,32 @@ jobs:
             --env CLOUDFLARE_API_TOKEN= \
             neo-ci-smoke
           trap 'docker logs neo-ci-smoke || true; docker rm --force neo-ci-smoke || true' EXIT
+          ready=0
           for attempt in $(seq 1 30); do
             if live_body=$(curl --fail --silent --show-error http://127.0.0.1:17027/api/live 2>/dev/null) && grep -q '"status":"ok"' <<<"$live_body"; then
               echo "container /api/live is healthy"
-              exit 0
+              ready=1
+              break
             fi
             echo "attempt $attempt: container not ready"
             sleep 2
           done
-          echo "container did not become healthy"
-          exit 1
+          if [ "$ready" -ne 1 ]; then
+            echo "container did not become healthy"
+            exit 1
+          fi
+          actual_version=$(docker exec neo-ci-smoke /app/neo --version)
+          test "$actual_version" = "$expected_version"
+          docker exec neo-ci-smoke /app/neo --healthcheck
+          home_html=$(curl --fail --silent --show-error http://127.0.0.1:17027/)
+          static_asset=$(printf '%s' "$home_html" | grep -oE '/_next/static/[^"'"'"' )]+' | head -n 1)
+          test -n "$static_asset"
+          curl --fail --silent --show-error --output /dev/null "http://127.0.0.1:17027${static_asset}"
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:17027/sw.js
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:17027/manifest.webmanifest
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:17027/logo-24.png
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:17027/logo-80.png
+          echo "all runtime contract checks passed (v${actual_version}, ${static_asset})"
       - name: Record tested sha
         id: record-sha
         if: always()

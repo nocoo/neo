@@ -12,6 +12,10 @@ interface WebpackConfig {
 const nextConfig: NextConfig = {
   output: "standalone",
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
+  cacheMaxMemorySize: 0,
+  images: {
+    unoptimized: true,
+  },
   allowedDevOrigins: ["neo.dev.hexly.ai"],
   experimental: {
     optimizePackageImports: ["@nocoo/basalt/icons"],

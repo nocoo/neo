@@ -56,7 +56,8 @@ LICENSE
 .turbo
 .claude
 logo.png
-scripts
+scripts/*
+!scripts/container-main.ts
 
 # Debug logs
 npm-debug.log*
