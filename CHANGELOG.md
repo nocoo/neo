@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.19] - 2026-12-29
+
+### Fixed
+
+- Align `/api/live` with `system1-live`: add `Cache-Control: no-store`, `Content-Type: application/json; charset=utf-8`, `X-Robots-Tag: noindex`, `X-Content-Type-Options: nosniff`, required D1 HTTP `SELECT 1 AS ok` probe bounded by a shared 2,000 ms deadline (`AbortSignal.timeout` + `withDeadline`), fail-closed `503` with `status: "down"` and `checks.db` when D1 is unconfigured or failing, and structured `console.error` only on failure.
+
+### Changed
+
+- Exclude `/api/live` from Next.js `proxy.ts` matcher, update `P1: Package` smoke test to verify fail-closed `503` without D1 credentials, and expand `pipeline.yml` production verify step to assert `/api/live` headers, version, and `checks.db == "ok"`.
+
 ## [1.3.18] - 2026-12-27
 
 ### Changed
