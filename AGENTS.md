@@ -22,6 +22,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Backup](docs/02-backup-c
 - MVVM: `models/` own OTP/import/backup, `viewmodels/` have no View/DOM, `actions/`/`app/` orchestrate; `lib/db/`, `drizzle/`, `migrations/` own D1.
 - Keep trigger-only `useEffect` deps (plain comment; `app/layout.tsx` uses `eslint-disable-next-line react/no-danger`); never kill foreign processes; keep fake-key injection in `bun run check:hooks`.
 - CD: `pipeline.yml` runs `quality` then D1–D5 Docker (`ghcr.io/nocoo/neo` -> jp4) on `main`/`deploy=true`; migrate D1 first, deploy `worker/` solo.
+- For `/api/live` and monitoring setup, use `system1-live` (`D` class Docker with D1 HTTP `SELECT 1 AS ok` + 2s deadline; excluded from `proxy.ts`).
 
 ## Quality Exceptions
 
@@ -50,3 +51,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

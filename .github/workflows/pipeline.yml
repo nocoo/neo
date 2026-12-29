@@ -54,12 +54,21 @@ jobs:
         done
       verify-command: |
         (
-        set -e
+        set -euo pipefail
+        EXPECTED=$(jq -r .version package.json)
+        HDR=$(mktemp)
+        BODY=$(mktemp)
+        trap 'rm -f "$HDR" "$BODY"' EXIT
         for i in 1 2 3 4 5; do
-          CODE=$(curl -sS -o /dev/null -w "%{http_code}" https://neo.hexly.ai/ || true)
-          echo "attempt $i: HTTP $CODE"
-          if [ "$CODE" = "200" ] || [ "$CODE" = "302" ] || [ "$CODE" = "307" ]; then
-            echo "✅ edge serving deployed build"
+          CODE=$(curl -sS -m 5 --max-redirs 0 -D "$HDR" -o "$BODY" -w "%{http_code}" https://neo.hexly.ai/api/live || echo "000")
+          echo "attempt $i: /api/live HTTP $CODE"
+          if [ "$CODE" = "200" ] \
+            && grep -Eiq '^content-type:[[:space:]]*application/json[[:space:]]*;[[:space:]]*charset=utf-8' "$HDR" \
+            && grep -Eiq '^cache-control:.*\bno-store\b' "$HDR" \
+            && grep -Eiq '^x-robots-tag:.*\bnoindex\b' "$HDR" \
+            && grep -Eiq '^x-content-type-options:.*\bnosniff\b' "$HDR" \
+            && jq -e --arg v "$EXPECTED" '.status == "ok" and .version == $v and .checks.db == "ok"' "$BODY" >/dev/null; then
+            echo "✅ edge /api/live healthy (v$EXPECTED)"
             exit 0
           fi
           sleep 5

@@ -343,24 +343,36 @@ jobs:
             --env CLOUDFLARE_D1_DATABASE_ID= \
             --env CLOUDFLARE_API_TOKEN= \
             neo-ci-smoke
-          trap 'docker logs neo-ci-smoke || true; docker rm --force neo-ci-smoke || true' EXIT
           ready=0
+          live_hdr=$(mktemp)
+          live_body=$(mktemp)
+          trap 'rm -f "$live_hdr" "$live_body"; docker logs neo-ci-smoke || true; docker rm --force neo-ci-smoke || true' EXIT
           for attempt in $(seq 1 30); do
-            if live_body=$(curl --fail --silent --show-error http://127.0.0.1:17027/api/live 2>/dev/null) && grep -q '"status":"ok"' <<<"$live_body"; then
-              echo "container /api/live is healthy"
+            code=$(curl -sS -m 5 --max-redirs 0 -D "$live_hdr" -o "$live_body" -w '%{http_code}' http://127.0.0.1:17027/api/live 2>/dev/null || echo "000")
+            if [ "$code" = "503" ] && grep -q '"status":"down"' "$live_body"; then
+              echo "container /api/live fails closed (503) without D1 credentials"
               ready=1
               break
             fi
-            echo "attempt $attempt: container not ready"
+            echo "attempt $attempt: container not ready (HTTP $code)"
             sleep 2
           done
           if [ "$ready" -ne 1 ]; then
-            echo "container did not become healthy"
+            echo "container did not become ready"
             exit 1
           fi
+          grep -Eiq '^content-type:[[:space:]]*application/json[[:space:]]*;[[:space:]]*charset=utf-8' "$live_hdr"
+          grep -Eiq '^cache-control:.*\bno-store\b' "$live_hdr"
+          grep -Eiq '^x-robots-tag:.*\bnoindex\b' "$live_hdr"
+          grep -Eiq '^x-content-type-options:.*\bnosniff\b' "$live_hdr"
+          grep -q "\"version\":\"${expected_version}\"" "$live_body"
+          grep -q '"db":"error"' "$live_body"
           actual_version=$(docker exec neo-ci-smoke /app/neo --version)
           test "$actual_version" = "$expected_version"
-          docker exec neo-ci-smoke /app/neo --healthcheck
+          if docker exec neo-ci-smoke /app/neo --healthcheck 2>/dev/null; then
+            echo "expected --healthcheck to fail when D1 credentials are empty"
+            exit 1
+          fi
           home_html=$(curl --fail --silent --show-error http://127.0.0.1:17027/)
           static_asset=$(printf '%s' "$home_html" | grep -oE '/_next/static/[^"'"'"' )]+' | head -n 1)
           test -n "$static_asset"

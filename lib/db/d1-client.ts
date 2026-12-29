@@ -50,7 +50,11 @@ function getD1Credentials(): {
 /**
  * Execute a SQL query against Cloudflare D1 via HTTP API.
  */
-export async function executeD1Query<T>(sql: string, params: unknown[] = []): Promise<T[]> {
+export async function executeD1Query<T>(
+  sql: string,
+  params: unknown[] = [],
+  options?: { timeoutMs?: number },
+): Promise<T[]> {
   const { accountId, databaseId, token } = getD1Credentials();
 
   const response = await fetch(
@@ -59,7 +63,7 @@ export async function executeD1Query<T>(sql: string, params: unknown[] = []): Pr
       method: "POST",
       headers: getD1Headers(token),
       body: JSON.stringify({ sql, params }),
-      signal: AbortSignal.timeout(D1_FETCH_TIMEOUT_MS),
+      signal: AbortSignal.timeout(options?.timeoutMs ?? D1_FETCH_TIMEOUT_MS),
     },
   );
 

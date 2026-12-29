@@ -1,10 +1,7 @@
-import { NextResponse } from "next/server";
-import { VERSION } from "@/lib/version";
+import { handleLiveRequest } from "@/lib/live";
 
-export async function GET() {
-  return NextResponse.json({
-    status: "ok",
-    version: VERSION,
-    timestamp: new Date().toISOString(),
-  });
+export const dynamic = "force-dynamic";
+
+export function GET(): Promise<Response> {
+  return handleLiveRequest();
 }

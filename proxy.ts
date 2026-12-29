@@ -33,6 +33,6 @@ export const config = {
      * - favicon.ico, sitemap.xml, robots.txt
      * - API auth routes (NextAuth handles these)
      */
-    "/((?!_next/static|_next/image|.*\\.png$|.*\\.ico$|.*\\.svg$|.*\\.jpg$|.*\\.jpeg$|.*\\.webp$|api/auth|sitemap.xml|robots.txt).*)",
+    "/((?!_next/static|_next/image|.*\\.png$|.*\\.ico$|.*\\.svg$|.*\\.jpg$|.*\\.jpeg$|.*\\.webp$|api/auth|api/live|sitemap.xml|robots.txt).*)",
   ],
 };
