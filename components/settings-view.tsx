@@ -115,7 +115,7 @@ export function SettingsView() {
               <div className="flex items-center gap-2">
                 <CodeBlock
                   copyable={false}
-                  className="flex-1 break-all"
+                  className="min-w-0 flex-1 break-all"
                   data-testid="encryption-key-display"
                 >
                   {vm.keyRevealed ? vm.encryptionKey : "••••••••••••••••••••••••"}
@@ -157,15 +157,15 @@ export function SettingsView() {
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
                 <p className="text-sm font-medium">No encryption key configured</p>
                 <p className="text-xs text-basalt-muted-foreground">
                   Generate an encryption key to enable encrypted backups.
                 </p>
               </div>
               <span
-                className="text-sm font-medium text-basalt-muted-foreground"
+                className="shrink-0 text-sm font-medium text-basalt-muted-foreground"
                 data-testid="encryption-status"
               >
                 Disabled
@@ -214,7 +214,7 @@ export function SettingsView() {
             <Label htmlFor="backy-api-key">API Key</Label>
             {vm.backyMaskedApiKey && !backyApiKey ? (
               <div className="flex items-center gap-2">
-                <CodeBlock copyable={false} className="flex-1">
+                <CodeBlock copyable={false} className="min-w-0 flex-1">
                   {vm.backyMaskedApiKey}
                 </CodeBlock>
                 <Button
@@ -240,7 +240,7 @@ export function SettingsView() {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               size="sm"
               onClick={handleSaveBackyConfig}
@@ -282,7 +282,7 @@ export function SettingsView() {
               <CodeBlock copyable={false} className="break-all" data-testid="pull-key-display">
                 {vm.backyPullKey}
               </CodeBlock>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   variant="outline"
                   size="sm"

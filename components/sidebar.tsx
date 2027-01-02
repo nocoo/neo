@@ -67,6 +67,7 @@ export interface SidebarUser {
 interface SidebarProps {
   user: SidebarUser;
   variant?: "desktop" | "mobile";
+  className?: string;
   onNavigate?: (() => void) | undefined;
   onDismiss?: (() => void) | undefined;
 }
@@ -123,7 +124,7 @@ function SidebarBody({
                 key={item.href}
                 href={item.href}
                 active={isActive(item.href)}
-                icon={<item.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+                icon={<item.icon className="size-basalt-icon-lg shrink-0" aria-hidden="true" />}
                 label={item.label}
                 onClick={onNavigate}
               />
@@ -147,13 +148,20 @@ function SidebarBody({
 
 // ── Main sidebar component ──
 
-export function Sidebar({ user, variant = "desktop", onNavigate, onDismiss }: SidebarProps) {
+export function Sidebar({
+  user,
+  variant = "desktop",
+  className,
+  onNavigate,
+  onDismiss,
+}: SidebarProps) {
   const isMobile = variant === "mobile";
   return (
     <TooltipProvider delayDuration={0}>
       <BasaltSidebar
         aria-label={isMobile ? "Main navigation drawer" : "Main navigation"}
         resizable={false}
+        {...(className ? { className } : {})}
       >
         <SidebarBody
           user={user}

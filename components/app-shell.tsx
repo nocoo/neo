@@ -44,7 +44,7 @@ function usePageNav(): { breadcrumbs?: BreadcrumbItem[]; title: string } {
 }
 
 function AppShellInner({ children, user }: { children: React.ReactNode; user: SidebarUser }) {
-  const { isMobile, mobileOpen, setMobileOpen, closeMobileSidebar } = useDashboardLayoutViewModel();
+  const { mobileOpen, setMobileOpen, closeMobileSidebar } = useDashboardLayoutViewModel();
   const { breadcrumbs, title } = usePageNav();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerId = useId();
@@ -55,51 +55,42 @@ function AppShellInner({ children, user }: { children: React.ReactNode; user: Si
     setMobileOpen(false);
   }, [pathname, setMobileOpen]);
 
-  useEffect(() => {
-    if (!isMobile) setMobileOpen(false);
-  }, [isMobile, setMobileOpen]);
-
   return (
     <TooltipProvider delayDuration={0}>
       <BasaltAppShell>
         <AppSkipLink>Skip to main content</AppSkipLink>
 
-        {/* Desktop sidebar */}
-        {!isMobile && (
-          <SidebarProvider>
-            <Sidebar user={user} />
-          </SidebarProvider>
-        )}
+        {/* Desktop sidebar — CSS-hidden below md for SSR-safe rendering with zero hydration flash */}
+        <SidebarProvider>
+          <Sidebar user={user} className="hidden md:flex" />
+        </SidebarProvider>
 
-        {/* Mobile drawer */}
-        {isMobile && (
-          <SidebarDrawer
-            id={drawerId}
-            open={mobileOpen}
-            onOpenChange={setMobileOpen}
-            returnFocusRef={menuButtonRef}
-            title="Navigation"
-          >
-            <Sidebar
-              user={user}
-              variant="mobile"
-              onNavigate={closeMobileSidebar}
-              onDismiss={closeMobileSidebar}
-            />
-          </SidebarDrawer>
-        )}
+        {/* Persistent mobile drawer — Basalt SidebarDrawer auto-closes at >= 768px */}
+        <SidebarDrawer
+          id={drawerId}
+          open={mobileOpen}
+          onOpenChange={setMobileOpen}
+          returnFocusRef={menuButtonRef}
+          title="Navigation"
+        >
+          <Sidebar
+            user={user}
+            variant="mobile"
+            onNavigate={closeMobileSidebar}
+            onDismiss={closeMobileSidebar}
+          />
+        </SidebarDrawer>
 
         <AppMain>
           <AppHeader
             leading={
-              isMobile ? (
-                <AppHeaderMenuButton
-                  ref={menuButtonRef}
-                  aria-controls={drawerId}
-                  aria-expanded={mobileOpen}
-                  onClick={() => setMobileOpen(true)}
-                />
-              ) : null
+              <AppHeaderMenuButton
+                ref={menuButtonRef}
+                className="md:hidden"
+                aria-controls={drawerId}
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen(true)}
+              />
             }
             {...(breadcrumbs ? { breadcrumbs } : {})}
             title={title}
@@ -111,12 +102,7 @@ function AppShellInner({ children, user }: { children: React.ReactNode; user: Si
             }
           />
 
-          <div
-            data-testid="island-wrap"
-            className="flex min-h-0 min-w-0 flex-1 flex-col px-basalt-space-lg pb-basalt-space-lg md:px-basalt-layout-sm md:pb-basalt-layout-sm"
-          >
-            <ContentIsland>{children}</ContentIsland>
-          </div>
+          <ContentIsland>{children}</ContentIsland>
         </AppMain>
       </BasaltAppShell>
     </TooltipProvider>

@@ -12,9 +12,9 @@ export default function BackupLoading() {
       <Skeleton variant="block" width="100%" height="5rem" />
 
       {/* Action cards grid */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }, (_, i) => i).map((i) => (
-          <LayerCard key={`skeleton-${i}`} padding="lg" className="space-y-4">
+          <LayerCard key={`skeleton-${i}`} padding="lg" className="min-w-0 space-y-4">
             {/* Icon + title */}
             <div className="flex items-center gap-3">
               <Skeleton variant="block" width="2.5rem" height="2.5rem" />
@@ -38,7 +38,7 @@ export default function BackupLoading() {
             <Skeleton width="12rem" height="0.75rem" />
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Skeleton variant="block" width="100%" height="4rem" />
           <Skeleton variant="block" width="100%" height="4rem" />
           <Skeleton variant="block" width="100%" height="4rem" />

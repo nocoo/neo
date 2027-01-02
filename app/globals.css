@@ -21,6 +21,13 @@
   * {
     @apply border-basalt-border;
   }
+  html {
+    background-color: hsl(var(--basalt-background));
+  }
+  html,
+  body {
+    min-height: 100%;
+  }
   body {
     @apply bg-basalt-background text-basalt-foreground antialiased;
   }
@@ -41,7 +48,7 @@
   animation: fade-up 0.4s ease-out both;
 }
 
-/* Basalt 3.10.0 LoginScreen still positions actions at top-basalt-layout/end-basalt-layout without PWA safe-area insets (verified by e2e/bdd/pwa.spec.ts). */
+/* Basalt 3.10.5 LoginScreen still positions actions at top-basalt-layout/end-basalt-layout without PWA safe-area insets (verified by e2e/bdd/pwa.spec.ts). */
 [data-slot="login-screen"] > [data-slot="login-screen-actions"] {
   top: calc(1rem + env(safe-area-inset-top, 0px));
   right: calc(1rem + env(safe-area-inset-right, 0px));

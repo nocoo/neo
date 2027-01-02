@@ -59,7 +59,7 @@ export function PwaInstallPrompt() {
   return (
     <div
       data-testid="pwa-install-prompt"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-basalt-md shadow-basalt-floating"
+      className="fixed bottom-[calc(var(--basalt-space-4)+var(--basalt-safe-bottom))] left-[calc(var(--basalt-space-4)+var(--basalt-safe-left))] right-[calc(var(--basalt-space-4)+var(--basalt-safe-right))] z-50 mx-auto max-w-md rounded-basalt-md shadow-basalt-floating"
     >
       <Banner
         tone="neutral"
