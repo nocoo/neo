@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.20] - 2027-01-02
+
+### Changed
+
+- Upgrade `@nocoo/basalt` from `^3.10.0` to `^3.10.5` and align the mobile Safari shell: light/dark L0 `viewport.themeColor` (`#f2f2f2` / `#131313`), root `html` L0 background and `min-height: 100%`, SSR-safe `hidden md:flex` desktop `Sidebar`, persistent `SidebarDrawer` with `md:hidden` menu trigger, direct-child `ContentIsland` inside `AppMain`, built-in `<Toaster />` safe-area offsets, and `dvh` viewport sizing on `/offline` and `/not-found` (#623).
+- Upgrade `@playwright/test` to `1.66.1`, `typescript` to `7.1.2`, and security overrides (`minimatch`, `glob`, `ws`) (#619, #621).
+
+### Fixed
+
+- Add `--basalt-safe-*` safe-area positioning to the fixed bottom PWA install prompt, add explicit `grid-cols-1` and `min-w-0` to responsive card/skeleton grids, and wrap narrow-viewport action rows in Backup and Settings views to prevent `320px` mobile horizontal overflow (#623).
+- Load `DM Sans` as a variable font (#619).
+
 ## [1.3.19] - 2026-12-29
 
 ### Fixed
