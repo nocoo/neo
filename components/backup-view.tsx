@@ -133,7 +133,7 @@ export function BackupView() {
           Encrypt and push your secrets to Backy for off-site storage.
         </p>
 
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex flex-wrap items-center gap-2 mb-4">
           <Button
             size="sm"
             icon={<Send />}
@@ -180,7 +180,7 @@ export function BackupView() {
                   key={entry.id}
                   className="flex items-center justify-between text-xs text-basalt-muted-foreground py-1 border-b border-basalt-border last:border-0"
                 >
-                  <span className="truncate">{entry.tag || "Backup"}</span>
+                  <span className="min-w-0 truncate">{entry.tag || "Backup"}</span>
                   <span className="shrink-0 ml-2">
                     {formatTimeAgo(new Date(entry.created_at))}
                     {entry.file_size ? ` · ${formatFileSize(entry.file_size)}` : ""}
@@ -220,7 +220,7 @@ export function BackupView() {
                 onChange={(e) => setRestoreKey(e.target.value)}
                 placeholder="Enter the encryption key used to create the archive"
                 disabled={vm.busy}
-                className="w-full"
+                className="min-w-0 flex-1"
                 data-testid="restore-key-input"
               />
             </div>

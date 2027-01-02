@@ -9,9 +9,9 @@ export default function ToolsLoading() {
   return (
     <div className="space-y-6">
       {/* Tool cards grid */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }, (_, i) => i).map((i) => (
-          <LayerCard key={`skeleton-${i}`} padding="lg" className="space-y-3">
+          <LayerCard key={`skeleton-${i}`} padding="lg" className="min-w-0 space-y-3">
             {/* Icon + title */}
             <div className="flex items-center gap-2">
               <Skeleton variant="block" width="1.25rem" height="1.25rem" />

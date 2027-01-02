@@ -34,7 +34,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#7c3aed",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f2f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#131313" },
+  ],
 };
 
 const themeScript = `(function() {
@@ -76,10 +79,7 @@ export default function RootLayout({
       <body className="antialiased">
         <AppProviders>
           {children}
-          <Toaster
-            offset={{ bottom: "calc(24px + env(safe-area-inset-bottom, 0px))" }}
-            mobileOffset={{ bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}
-          />
+          <Toaster />
         </AppProviders>
       </body>
     </html>

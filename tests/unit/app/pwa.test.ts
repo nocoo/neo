@@ -38,12 +38,15 @@ describe("PWA metadata", () => {
     });
   });
 
-  it("covers the viewport, preserves zoom, and matches the manifest theme", () => {
+  it("covers the viewport, preserves zoom, and declares light/dark Basalt L0 theme colors", () => {
     expect(viewport).toMatchObject({
       width: "device-width",
       initialScale: 1,
       viewportFit: "cover",
-      themeColor: manifest().theme_color,
+      themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#f2f2f2" },
+        { media: "(prefers-color-scheme: dark)", color: "#131313" },
+      ],
     });
     expect(viewport).not.toHaveProperty("maximumScale");
     expect(viewport).not.toHaveProperty("userScalable", false);

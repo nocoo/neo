@@ -12,7 +12,7 @@ export default function OfflinePage() {
   return (
     <div
       data-basalt-surface-root=""
-      className="flex min-h-screen items-center justify-center bg-basalt-background p-4"
+      className="flex min-h-dvh items-center justify-center bg-basalt-background p-4"
     >
       <div className="text-center space-y-6 max-w-md">
         <div className="flex justify-center">

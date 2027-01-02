@@ -19,7 +19,7 @@ export default function SecretsLoading() {
       {/* Secret card grid skeleton */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
         {Array.from({ length: 12 }, (_, i) => i).map((i) => (
-          <LayerCard key={`skeleton-${i}`} padding="lg" className="space-y-3">
+          <LayerCard key={`skeleton-${i}`} padding="lg" className="min-w-0 space-y-3">
             {/* Issuer row */}
             <div className="flex items-center gap-2">
               <Skeleton variant="block" width="2rem" height="2rem" />

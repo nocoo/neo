@@ -42,8 +42,13 @@ test("PWA metadata is emitted in the page head", async ({ page }) => {
   await expect(viewport).toHaveAttribute("content", /initial-scale=1/);
   await expect(viewport).toHaveAttribute("content", /viewport-fit=cover/);
   await expect(viewport).not.toHaveAttribute("content", /user-scalable=no|maximum-scale=1/);
-  // Basalt 3.10+ ThemeProvider syncs meta[name="theme-color"] to the active matte L0 surface (#f2f2f2 light / #131313 dark).
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f2f2f2");
+  // Basalt 3.10.5 pairs light/dark L0 theme-color meta tags (#f2f2f2 light / #131313 dark) synced by ThemeProvider.
+  await expect(
+    page.locator('meta[name="theme-color"][media="(prefers-color-scheme: light)"]'),
+  ).toHaveAttribute("content", "#f2f2f2");
+  await expect(
+    page.locator('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]'),
+  ).toHaveAttribute("content", "#131313");
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("sizes", "180x180");
   await expect(page.locator('link[rel="apple-touch-startup-image"]')).toHaveCount(0);
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
@@ -122,12 +127,12 @@ for (const layout of layouts) {
       await signIn(page);
       const shell = page.locator("[data-basalt-shell]");
       const header = page.locator("[data-basalt-header]");
-      const content = page.getByTestId("island-wrap");
+      const island = page.locator("[data-basalt-island]");
       const isDrawer = layout.viewport.width < 768;
-      // Zero insets keep the 56px header and the 8/12px island gutters.
+      // Zero insets keep the 56px header and direct ContentIsland 8/12px outer margins.
       await expect(header).toHaveCSS("height", "56px");
-      await expect(content).toHaveCSS("padding-left", isDrawer ? "8px" : "12px");
-      await expect(content).toHaveCSS("padding-bottom", isDrawer ? "8px" : "12px");
+      await expect(island).toHaveCSS("margin-left", isDrawer ? "8px" : "12px");
+      await expect(island).toHaveCSS("margin-bottom", isDrawer ? "8px" : "12px");
 
       await simulateInsets(page, layout.insets);
       // The shell pays each safe-area inset exactly once.
@@ -143,9 +148,12 @@ for (const layout of layouts) {
       await expect(page.locator("body")).toHaveCSS("padding-bottom", "0px");
 
       if (isDrawer) {
+        await expect(page.locator("[data-basalt-shell] > aside")).toBeHidden();
         await page.getByRole("button", { name: "Open navigation" }).click();
       }
-      const sidebar = page.locator("aside");
+      const sidebar = isDrawer
+        ? page.locator('[data-slot="sidebar-drawer"] aside')
+        : page.locator("[data-basalt-shell] > aside");
       await expect(sidebar).toBeVisible();
       await expect(sidebar).toHaveCSS("width", "240px");
       const signOut = await page

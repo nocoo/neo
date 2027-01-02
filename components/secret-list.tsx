@@ -150,7 +150,7 @@ export function SecretList({
             return (
               <li
                 key={secret.id}
-                className="animate-fade-up"
+                className="min-w-0 animate-fade-up"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
                 <SecretCard
